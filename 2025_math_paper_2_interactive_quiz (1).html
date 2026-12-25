@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2025-DSE Mathematics Compulsory Part Paper 2 — Interactive Practice & Exam Generator</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & STIX Two Text for crisp MathType / Academic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for MathType / LaTeX Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="if(window.renderAllVisibleMath) window.renderAllVisibleMath();"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .mathtype-font {
+      font-family: 'STIX Two Text', 'Times New Roman', serif;
+    }
+
+    .katex {
+      font-size: 1.08em;
+    }
+
+    .svg-diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-label {
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-style: italic;
+      font-size: 14.5px;
+      fill: #0f172a;
+      user-select: none;
+    }
+
+    .svg-label-upright {
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 12.5px;
+      font-weight: 500;
+      fill: #1e293b;
+      user-select: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Print Stylesheet for Clean Exam Paper PDF Export */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .print-question-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: none !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 14px 4px !important;
+        margin-bottom: 8px !important;
+      }
+      .print-grid-two-col {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header Bar -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-sm shadow-inner">
+          2025
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">
+            2025-DSE Mathematics Compulsory Part — Paper 2
+          </h1>
+          <p class="text-xs text-slate-300">
+            45 Multiple-Choice Questions (Section A: Q1–30 &bull; Section B: Q31–45)
+          </p>
+        </div>
+      </div>
+
+      <!-- Score, High Score & Action Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs sm:text-sm flex items-center gap-3">
+          <div>
+            <span class="text-slate-400">Score:</span>
+            <span id="headerScore" class="font-bold text-emerald-400 ml-1">0</span>
+            <span class="text-slate-400">/ 450</span>
+          </div>
+          <div class="h-4 w-px bg-slate-700"></div>
+          <div>
+            <span class="text-slate-400">Best:</span>
+            <span id="headerHighScore" class="font-bold text-amber-400 ml-1">0 (0%)</span>
+          </div>
+        </div>
+
+        <button id="toggleModeBtn" type="button"
+          class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-medium transition cursor-pointer">
+          View All / Print Mode
+        </button>
+
+        <button id="printPdfBtn" type="button"
+          class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+          </svg>
+          Print PDF
+        </button>
+
+        <button id="resetPaperBtn" type="button"
+          class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          New Question Set
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Print Exam Header (Visible Only When Printing) -->
+  <div class="hidden print-only border-b-2 border-black pb-4 mb-6">
+    <div class="flex justify-between items-end">
+      <div>
+        <h1 class="text-xl font-bold uppercase tracking-wide">Hong Kong Diploma of Secondary Education Examination 2025</h1>
+        <h2 class="text-lg font-semibold">MATHEMATICS Compulsory Part — PAPER 2 (Practice Paper)</h2>
+      </div>
+      <div class="text-right text-sm">
+        <p>2025-DSE-MATH-CP 2</p>
+        <p>Time allowed: 1 hour 15 minutes (450 marks)</p>
+      </div>
+    </div>
+    <p class="text-xs mt-2 italic">
+      Instructions: There are 30 questions in Section A and 15 questions in Section B. The diagrams in this paper are not necessarily drawn to scale. Choose the best answer for each question.
+    </p>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 print-container">
+
+    <!-- SINGLE QUESTION INTERACTIVE MODE -->
+    <div id="singleModeContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left / Main Question Card (8 cols) -->
+      <section class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Question Top Status Bar -->
+        <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span id="qSectionBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800">
+              Section A
+            </span>
+            <h2 id="qNumberTitle" class="text-lg font-bold text-slate-900">
+              Question 1 of 45
+            </h2>
+            <span id="qTopicTag" class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200 text-slate-700">
+              Algebraic Fractions
+            </span>
+          </div>
+
+          <!-- 2-Minute Countdown Timer & Hint Trigger -->
+          <div class="flex items-center gap-3">
+            <button id="manualHintBtn" type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 transition cursor-pointer">
+              Show Hint
+            </button>
+            <div id="timerBox" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-sm font-bold shadow-sm">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 6v6l4 2"/>
+              </svg>
+              <span id="timerText">02:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timer Progress Bar -->
+        <div class="w-full h-1.5 bg-slate-100">
+          <div id="timerBar" class="h-full bg-indigo-600 transition-all duration-500" style="width: 100%;"></div>
+        </div>
+
+        <!-- Question Body -->
+        <div class="p-5 sm:p-7 space-y-6">
+          <!-- Optional SVG Diagram -->
+          <div id="qDiagramContainer" class="hidden svg-diagram-box bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4"></div>
+
+          <!-- Question Stem -->
+          <div id="qStem" class="text-base sm:text-lg leading-relaxed text-slate-900 font-medium"></div>
+
+          <!-- Hint Box (Auto-reveals when remaining time <= 60s) -->
+          <div id="hintBox" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-4 text-sm text-amber-950 shadow-sm">
+            <div class="flex items-center gap-2 font-bold text-amber-800 mb-1">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"/>
+              </svg>
+              <span>Hint (Revealed at 50% Time / On Demand)</span>
+            </div>
+            <div id="hintText" class="leading-relaxed"></div>
+          </div>
+
+          <!-- 4 Options Grid -->
+          <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+          <!-- Feedback & Step-by-Step Explanation Panel -->
+          <div id="explanationBox" class="hidden rounded-2xl border p-5 space-y-3 transition-all">
+            <div id="feedbackHeader" class="flex items-center justify-between font-bold text-base"></div>
+            <div class="border-t border-slate-200/80 pt-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Step-by-Step Solution</div>
+              <div id="explanationText" class="text-sm sm:text-base leading-relaxed text-slate-800 space-y-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Footer -->
+        <div class="bg-slate-50 border-t border-slate-200 px-5 py-3.5 flex items-center justify-between">
+          <button id="prevBtn" type="button"
+            class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            &larr; Previous
+          </button>
+
+          <div class="text-xs sm:text-sm text-slate-500 font-medium">
+            Answered: <span id="answeredCountText" class="font-bold text-slate-800">0</span> / 45
+          </div>
+
+          <button id="nextBtn" type="button"
+            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            Next Question &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Navigator & High Score Leaderboard (4 cols) -->
+      <aside class="lg:col-span-4 space-y-5">
+        <!-- Question Navigator Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-slate-900 text-sm">Question Navigator</h3>
+            <div class="flex items-center gap-2 text-[11px] text-slate-500">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Correct</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Wrong</span>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
+                Section A (Q1 – Q30)
+              </div>
+              <div id="navGridA" class="grid grid-cols-6 gap-1.5"></div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100">
+              <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
+                Section B (Q31 – Q45)
+              </div>
+              <div id="navGridB" class="grid grid-cols-5 gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- High Scores Card (localStorage) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              High Scores (Saved Locally)
+            </h3>
+            <button id="saveCurrentScoreBtn" type="button"
+              class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+              Record Session
+            </button>
+          </div>
+          <div id="highScoreList" class="space-y-2 text-xs text-slate-600"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- VIEW ALL / PRINT MODE CONTAINER -->
+    <div id="allModeContainer" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Complete Examination Paper View (45 Questions)</h2>
+          <p class="text-xs text-slate-500">Review all questions with exact SVG diagrams, or click "Print PDF" to export cleanly to paper.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 cursor-pointer">
+            <input id="togglePrintSolutions" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+            Include Answer Key &amp; Solutions
+          </label>
+          <button id="backToQuizBtn" type="button"
+            class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+            Back to Interactive Quiz
+          </button>
+        </div>
+      </div>
+
+      <div id="allQuestionsList" class="space-y-5"></div>
+    </div>
+
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. RANDOMIZATION, FRACTION HELPERS & GUARANTEED 4-OPTION MC BUILDER
+     * ============================================================================
+     */
+    const Rand = {
+      int(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      },
+      nonZeroInt(min, max) {
+        let v = 0;
+        while (v === 0) v = this.int(min, max);
+        return v;
+      },
+      pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      },
+      gcd(a, b) {
+        a = Math.abs(Math.round(a));
+        b = Math.abs(Math.round(b));
+        while (b) {
+          const t = b;
+          b = a % b;
+          a = t;
+        }
+        return a || 1;
+      },
+      fracTex(num, den) {
+        if (den < 0) {
+          num = -num;
+          den = -den;
+        }
+        if (num === 0) return '0';
+        const g = this.gcd(num, den);
+        num /= g;
+        den /= g;
+        if (den === 1) return `${num}`;
+        if (num < 0) return `-\\dfrac{${Math.abs(num)}}{${den}}`;
+        return `\\dfrac{${num}}{${den}}`;
+      },
+      shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+    };
+
+    /**
+     * Guarantees 4 distinct options, synthesizes safe fallback distractors if any
+     * randomized values collide, and shuffles them cleanly via Fisher-Yates.
+     */
+    function buildMC(questionObj) {
+      const { correct, distractors = [] } = questionObj;
+      const unique = [correct];
+      for (const d of distractors) {
+        if (d !== undefined && d !== null && !unique.includes(d)) {
+          unique.push(d);
+        }
+        if (unique.length === 4) break;
+      }
+      let fallbackIdx = 1;
+      while (unique.length < 4) {
+        const candidate = correct.endsWith('$')
+          ? correct.slice(0, -1) + ` + ${fallbackIdx}$`
+          : `${correct} (${fallbackIdx})`;
+        if (!unique.includes(candidate)) {
+          unique.push(candidate);
+        }
+        fallbackIdx++;
+      }
+      const shuffled = Rand.shuffleArray(unique);
+      return {
+        ...questionObj,
+        diagram: questionObj.svg || questionObj.diagram || '',
+        options: shuffled,
+        correctIndex: shuffled.indexOf(correct)
+      };
+    }
+
+    /**
+     * ============================================================================
+     * 2. MATHEMATICALLY EXACT SVG GEOMETRY MODULE (SVGGeo)
+     * ============================================================================
+     */
+    const SVGGeo = {
+      rad(deg) {
+        return (deg * Math.PI) / 180;
+      },
+      unitVec(V, P) {
+        const dx = P.x - V.x;
+        const dy = P.y - V.y;
+        const len = Math.hypot(dx, dy) || 1;
+        return { x: dx / len, y: dy / len };
+      },
+      drawExactAngleArc(V, A, B, radius = 20, options = {}) {
+        const uA = this.unitVec(V, A);
+        const uB = this.unitVec(V, B);
+        const p1 = { x: V.x + radius * uA.x, y: V.y + radius * uA.y };
+        const p2 = { x: V.x + radius * uB.x, y: V.y + radius * uB.y };
+        const cross = uA.x * uB.y - uA.y * uB.x;
+        const sweep = cross >= 0 ? 1 : 0;
+        const stroke = options.stroke || '#1d4ed8';
+        const strokeWidth = options.strokeWidth || 1.4;
+        return `<path d="M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${radius} ${radius} 0 0 ${sweep} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="${strokeWidth}" />`;
+      },
+      drawExactRightAngle(V, A, B, size = 11, options = {}) {
+        const uA = this.unitVec(V, A);
+        const uB = this.unitVec(V, B);
+        const p1 = { x: V.x + size * uA.x, y: V.y + size * uA.y };
+        const p2 = { x: V.x + size * (uA.x + uB.x), y: V.y + size * (uA.y + uB.y) };
+        const p3 = { x: V.x + size * uB.x, y: V.y + size * uB.y };
+        const stroke = options.stroke || '#0f172a';
+        const strokeWidth = options.strokeWidth || 1.3;
+        return `<polyline points="${p1.x.toFixed(1)},${p1.y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)} ${p3.x.toFixed(1)},${p3.y.toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="${strokeWidth}" />`;
+      },
+      placeExactAngleLabel(V, A, B, dist = 32, text = '', options = {}) {
+        const uA = this.unitVec(V, A);
+        const uB = this.unitVec(V, B);
+        let bx = uA.x + uB.x;
+        let by = uA.y + uB.y;
+        const len = Math.hypot(bx, by);
+        if (len < 1e-4) {
+          bx = -uA.y;
+          by = uA.x;
+        } else {
+          bx /= len;
+          by /= len;
+        }
+        const pos = { x: V.x + dist * bx, y: V.y + dist * by };
+        const cls = options.className || 'svg-label';
+        const fill = options.fill || '#0f172a';
+        return `<text x="${pos.x.toFixed(1)}" y="${pos.y.toFixed(1)}" class="${cls}" fill="${fill}" text-anchor="middle" dominant-baseline="central">${text}</text>`;
+      },
+      placeVertexLabel(V, interiorPt, dist = 15, text = '') {
+        const u = this.unitVec(interiorPt, V);
+        const pos = { x: V.x + dist * u.x, y: V.y + dist * u.y };
+        return `<text x="${pos.x.toFixed(1)}" y="${pos.y.toFixed(1)}" class="svg-label" text-anchor="middle" dominant-baseline="central">${text}</text>`;
+      },
+      drawParallelArrows(P1, P2, count = 1, options = {}) {
+        const mid = { x: (P1.x + P2.x) / 2, y: (P1.y + P2.y) / 2 };
+        const u = this.unitVec(P1, P2);
+        const n = { x: -u.y, y: u.x };
+        const stroke = options.stroke || '#0f172a';
+        let out = '';
+        for (let i = 0; i < count; i++) {
+          const offset = (i - (count - 1) / 2) * 5;
+          const tip = { x: mid.x + offset * u.x, y: mid.y + offset * u.y };
+          const w1 = { x: tip.x - 6 * u.x + 4.5 * n.x, y: tip.y - 6 * u.y + 4.5 * n.y };
+          const w2 = { x: tip.x - 6 * u.x - 4.5 * n.x, y: tip.y - 6 * u.y - 4.5 * n.y };
+          out += `<polyline points="${w1.x.toFixed(1)},${w1.y.toFixed(1)} ${tip.x.toFixed(1)},${tip.y.toFixed(1)} ${w2.x.toFixed(1)},${w2.y.toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="1.35" />`;
+        }
+        return out;
+      },
+      drawTickMarks(P1, P2, count = 1, halfLen = 5, options = {}) {
+        const mid = { x: (P1.x + P2.x) / 2, y: (P1.y + P2.y) / 2 };
+        const u = this.unitVec(P1, P2);
+        const n = { x: -u.y, y: u.x };
+        const stroke = options.stroke || '#0f172a';
+        let out = '';
+        for (let i = 0; i < count; i++) {
+          const offset = (i - (count - 1) / 2) * 4.5;
+          const c = { x: mid.x + offset * u.x, y: mid.y + offset * u.y };
+          const t1 = { x: c.x + halfLen * n.x, y: c.y + halfLen * n.y };
+          const t2 = { x: c.x - halfLen * n.x, y: c.y - halfLen * n.y };
+          out += `<line x1="${t1.x.toFixed(1)}" y1="${t1.y.toFixed(1)}" x2="${t2.x.toFixed(1)}" y2="${t2.y.toFixed(1)}" stroke="${stroke}" stroke-width="1.4" />`;
+        }
+        return out;
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 3. ALGORITHMIC 45-QUESTION GENERATOR (2025-DSE PAPER 2: 30 SEC A + 15 SEC B)
+     *    Every question includes a clean, exact vector SVG diagram.
+     * ============================================================================
+     */
+    function generatePaperQuestions() {
+      const rawQuestions = [];
+      const addQ = (fn) => {
+        try {
+          const q = fn();
+          if (q) rawQuestions.push(q);
+        } catch (err) {
+          console.error('Question generation fallback triggered:', err);
+        }
+      };
+
+      // -------------------------------------------------------------------------
+      // SECTION A (Questions 1 to 30 — 2025-DSE Paper 2 Style)
+      // -------------------------------------------------------------------------
+
+      // Q1: Laws of Indices: ((27x)^5) / ((3x^-2)^4)
+      addQ(() => {
+        const pTop = Rand.int(4, 6);
+        const pBot = Rand.int(3, 5);
+        const kNeg = Rand.int(2, 3);
+        const exp3 = 3 * pTop - pBot;
+        const expX = pTop + kNeg * pBot;
+        const correct = `$3^{${exp3}} x^{${expX}}$`;
+        const d1 = `$3^{${3 * pTop - 3 * pBot}} x^{${pTop - kNeg * pBot}}$`;
+        const d2 = `$3^{${pTop - pBot}} x^{${expX}}$`;
+        const d3 = `$3^{${exp3}} x^{${pTop - kNeg * pBot}}$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <rect x="30" y="34" width="135" height="52" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" />
+            <text x="97.5" y="60" class="svg-label-upright" fill="#1d4ed8" font-weight="bold" text-anchor="middle" dominant-baseline="central">27 = 3³</text>
+            <rect x="195" y="34" width="135" height="52" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5" />
+            <text x="262.5" y="60" class="svg-label-upright" text-anchor="middle" dominant-baseline="central">(x⁻ᵃ)ᵇ = x⁻ᵃᵇ</text>
+            <rect x="65" y="114" width="230" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+            <text x="180" y="142" class="svg-label-upright" font-size="14" text-anchor="middle" dominant-baseline="central">aᵐ ÷ aⁿ = aᵐ⁻ⁿ</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 1,
+          section: 'A',
+          topic: 'Laws of Indices',
+          svg,
+          stem: `$\\dfrac{(27x)^{${pTop}}}{(3x^{-${kNeg}})^{${pBot}}} =$`,
+          correct,
+          distractors: [d1, d2, d3],
+          hint: `Rewrite $27 = 3^3$ and apply $(a^m)^n = a^{mn}$ to both numerator and denominator before dividing.`,
+          explanation: `$\\dfrac{(3^3 x)^{${pTop}}}{3^{${pBot}} x^{-${kNeg * pBot}}} = \\dfrac{3^{${3 * pTop}} x^{${pTop}}}{3^{${pBot}} x^{-${kNeg * pBot}}} = 3^{${3 * pTop} - ${pBot}} x^{${pTop} - (-${kNeg * pBot})} = 3^{${exp3}} x^{${expX}}$.`
+        });
+      });
+
+      // Q2: Factorization using Difference of Two Squares: c^2 - (am + bn)^2
+      addQ(() => {
+        const c = Rand.pick([5, 6, 7, 8]);
+        const a = Rand.int(2, 4);
+        const b = Rand.int(3, 5);
+        const correct = `$(${c} + ${a}m + ${b}n)(${c} - ${a}m - ${b}n)$`;
+        const d1 = `$(${c} + ${a}m + ${b}n)(${c} - ${a}m + ${b}n)$`;
+        const d2 = `$(${c} + ${a}m - ${b}n)(${c} - ${a}m + ${b}n)$`;
+        const d3 = `$(${c} + ${a}m - ${b}n)(${c} - ${a}m - ${b}n)$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <rect x="55" y="38" width="124" height="124" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" />
+            <rect x="119" y="102" width="60" height="60" fill="#ffffff" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2" />
+            <text x="42" y="100" class="svg-label" text-anchor="end">${c}</text>
+            <text x="149" y="132" class="svg-label-upright" fill="#dc2626" font-size="11" text-anchor="middle" dominant-baseline="central">${a}m+${b}n</text>
+            <text x="268" y="100" class="svg-label" text-anchor="middle">X² − Y² = (X+Y)(X−Y)</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 2,
+          section: 'A',
+          topic: 'Factorization',
+          svg,
+          stem: `$${c * c} - (${a}m + ${b}n)^2 =$`,
+          correct,
+          distractors: [d1, d2, d3],
+          hint: `Apply $X^2 - Y^2 = (X + Y)(X - Y)$ with $X = ${c}$ and $Y = ${a}m + ${b}n$, paying close attention to signs when subtracting $Y$.`,
+          explanation: `$${c * c} - (${a}m + ${b}n)^2 = ${c}^2 - (${a}m + ${b}n)^2 = (${c} + ${a}m + ${b}n)[${c} - (${a}m + ${b}n)] = (${c} + ${a}m + ${b}n)(${c} - ${a}m - ${b}n)$.`
+        });
+      });
+
+      // Q3: Identities — Equating Coefficients: (x + k)(x + a) + b = x^2 + 5a(x + m)
+      addQ(() => {
+        const a = Rand.int(2, 4);
+        const k = 4 * a;
+        const m = Rand.int(2, 4);
+        const b = 5 * a * m - k * a;
+        const correct = `$${b}$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="30" y1="165" x2="330" y2="165" stroke="#0f172a" stroke-width="1.3" />
+            <line x1="180" y1="190" x2="180" y2="22" stroke="#0f172a" stroke-width="1.3" />
+            <path d="M 80 32 Q 180 245 280 32" fill="none" stroke="#1d4ed8" stroke-width="2" />
+            <text x="268" y="65" class="svg-label" fill="#1d4ed8">LHS ≡ RHS</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 3,
+          section: 'A',
+          topic: 'Identities',
+          svg,
+          stem: `If $a$ and $b$ are constants such that $(x + ${k})(x + a) + b \\equiv x^2 + 5a(x + ${m})$, then $b =$`,
+          correct,
+          distractors: [`$${-b}$`, `$${a}$`, `$${-a}$`],
+          hint: `Expand both sides and compare the coefficient of $x$ first to find $a$, then compare the constant terms to find $b$.`,
+          explanation: `LHS $= x^2 + (${k} + a)x + (${k}a + b)$ and RHS $= x^2 + 5ax + ${5 * m}a$. Equating coefficients of $x$: $${k} + a = 5a \\implies a = ${a}$. Equating constants: $${k}(${a}) + b = ${5 * m}(${a}) \\implies b = ${b}$.`
+        });
+      });
+
+      // Q4: Change of Subject of a Formula: (3c + 1)(d - k) = 2d(5c - 1)
+      addQ(() => {
+        const k = Rand.pick([3, 4, 5]);
+        const cAns = `$\\dfrac{3d - ${k}}{7d + ${3 * k}}$`;
+        const cW1 = `$\\dfrac{3d + ${k}}{7d - ${3 * k}}$`;
+        const cW2 = `$\\dfrac{7d - ${3 * k}}{3d + ${k}}$`;
+        const cW3 = `$\\dfrac{7d + ${3 * k}}{3d - ${k}}$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <rect x="26" y="75" width="132" height="56" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" />
+            <text x="92" y="103" class="svg-label" fill="#1d4ed8" text-anchor="middle" dominant-baseline="central">Group terms in c</text>
+            <line x1="164" y1="103" x2="196" y2="103" stroke="#0f172a" stroke-width="1.7" />
+            <polygon points="196,98 205,103 196,108" fill="#0f172a" />
+            <rect x="210" y="75" width="124" height="56" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5" />
+            <text x="272" y="103" class="svg-label" text-anchor="middle" dominant-baseline="central">c = f(d)</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 4,
+          section: 'A',
+          topic: 'Change of Subject',
+          svg,
+          stem: `If $(3c + 1)(d - ${k}) = 2d(5c - 1)$, then $c =$`,
+          correct: cAns,
+          distractors: [cW1, cW2, cW3],
+          hint: `Expand both sides, move all terms containing $c$ to one side, factor out $c$, and divide.`,
+          explanation: `$3cd - ${3 * k}c + d - ${k} = 10cd - 2d \\implies 3d - ${k} = (7d + ${3 * k})c \\implies c = \\dfrac{3d - ${k}}{7d + ${3 * k}}$.`
+        });
+      });
+
+      // Q5: Solving Quadratic Equations with Parameters: x^2 + 4x = k^2 - 2k - 3
+      addQ(() => {
+        const correct = `$x = k - 3$ or $x = -k - 1$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="30" y1="145" x2="330" y2="145" stroke="#0f172a" stroke-width="1.3" />
+            <line x1="180" y1="190" x2="180" y2="20" stroke="#0f172a" stroke-width="1.3" />
+            <path d="M 75 30 Q 180 235 285 30" fill="none" stroke="#1d4ed8" stroke-width="2" />
+            <circle cx="117" cy="145" r="4" fill="#dc2626" />
+            <circle cx="243" cy="145" r="4" fill="#dc2626" />
+            <text x="108" y="128" class="svg-label" fill="#dc2626" text-anchor="middle">−k−1</text>
+            <text x="252" y="128" class="svg-label" fill="#dc2626" text-anchor="middle">k−3</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 5,
+          section: 'A',
+          topic: 'Quadratic Equations',
+          svg,
+          stem: `Let $k$ be a constant. Solve the equation $x^2 + 4x = k^2 - 2k - 3$.`,
+          correct,
+          distractors: [
+            `$x = k - 3$ or $x = -k + 1$`,
+            `$x = k + 3$ or $x = -k - 1$`,
+            `$x = k + 3$ or $x = -k + 1$`
+          ],
+          hint: `Complete the square on the left-hand side by adding $4$ to both sides: $(x + 2)^2 = k^2 - 2k + 1 = (k - 1)^2$.`,
+          explanation: `Adding $4$ to both sides gives $x^2 + 4x + 4 = k^2 - 2k + 1 \\implies (x + 2)^2 = (k - 1)^2$. Taking square roots: $x + 2 = k - 1$ or $x + 2 = -(k - 1)$, giving $x = k - 3$ or $x = -k - 1$.`
+        });
+      });
+
+      // Q6: Estimation & Range of Values
+      addQ(() => {
+        const d1 = Rand.int(2, 8);
+        const d2 = Rand.int(1, 8);
+        const d3 = Rand.int(2, 8);
+        const val = `${d1}.${d2}${d3}`;
+        const low = `${d1}.${d2}${d3 - 1}5`;
+        const high = `${d1}.${d2}${d3}5`;
+        const correct = `$${low} \\le x < ${high}$`;
+        const w1 = `$${low} < x \\le ${high}$`;
+        const w2 = `$${d1}.${d2}${d3 - 1} \\le x < ${d1}.${d2}${d3 + 1}$`;
+        const w3 = `$${d1}.${d2}${d3 - 1} < x \\le ${d1}.${d2}${d3 + 1}$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="35" y1="112" x2="325" y2="112" stroke="#0f172a" stroke-width="1.6" />
+            <line x1="100" y1="112" x2="260" y2="112" stroke="#1d4ed8" stroke-width="3.2" />
+            <circle cx="100" cy="112" r="5" fill="#1d4ed8" />
+            <circle cx="260" cy="112" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2" />
+            <text x="100" y="138" class="svg-label-upright" text-anchor="middle">${low}</text>
+            <text x="180" y="92" class="svg-label-upright" fill="#1d4ed8" font-weight="bold" text-anchor="middle">${val}</text>
+            <text x="260" y="138" class="svg-label-upright" text-anchor="middle">${high}</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 6,
+          section: 'A',
+          topic: 'Estimation & Error',
+          svg,
+          stem: `If $x = ${val}$ (correct to $2$ decimal places), find the range of values of $x$.`,
+          correct,
+          distractors: [w1, w2, w3],
+          hint: `The maximum absolute error is $\\dfrac{1}{2} \\times 0.01 = 0.005$. The lower bound is inclusive ($\\le$) and the upper bound is exclusive ($<$).`,
+          explanation: `Maximum absolute error $= 0.005$. Lower bound $= ${val} - 0.005 = ${low}$ (inclusive), and upper bound $= ${val} + 0.005 = ${high}$ (exclusive). Hence $${low} \\le x < ${high}$.`
+        });
+      });
+
+      // Q7: Compound Linear Inequalities: 4y + 1 < 5y - (b1 - 1) <= 8y - (3*b2 + b1 - 1)
+      addQ(() => {
+        const b1 = Rand.int(3, 6);
+        const b2 = Rand.int(1, b1 - 1);
+        const correct = `$y > ${b1}$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <defs>
+              <marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+              </marker>
+            </defs>
+            <line x1="30" y1="145" x2="330" y2="145" stroke="#0f172a" stroke-width="1.6" />
+            <text x="120" y="168" class="svg-label-upright" text-anchor="middle">${b2}</text>
+            <text x="215" y="168" class="svg-label-upright" text-anchor="middle">${b1}</text>
+            <line x1="120" y1="108" x2="318" y2="108" stroke="#64748b" stroke-width="2" marker-end="url(#arr7)" />
+            <circle cx="120" cy="108" r="4.5" fill="#64748b" />
+            <line x1="215" y1="70" x2="318" y2="70" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr7)" />
+            <circle cx="215" cy="70" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2" />
+          </svg>
+        `;
+
+        return buildMC({
+          number: 7,
+          section: 'A',
+          topic: 'Compound Inequalities',
+          svg,
+          stem: `The solution of $4y + 1 < 5y - ${b1 - 1} \\le 8y - ${3 * b2 + b1 - 1}$ is`,
+          correct,
+          distractors: [`$y > -${b1}$`, `$y \\ge ${b2}$`, `$y \\ge -${b2}$`],
+          hint: `Split $A < B \\le C$ into TWO inequalities joined by "AND": $A < B$ and $B \\le C$, then take their intersection.`,
+          explanation: `First: $4y + 1 < 5y - ${b1 - 1} \\implies y > ${b1}$. Second: $5y - ${b1 - 1} \\le 8y - ${3 * b2 + b1 - 1} \\implies 3y \\ge ${3 * b2} \\implies y \\ge ${b2}$. Taking the intersection ("and") gives $y > ${b1}$.`
+        });
+      });
+
+      // Q8: Functions & Even/Odd Symmetry: f(x) = x^2 + bx + k
+      addQ(() => {
+        const a = Rand.int(3, 6);
+        const b = Rand.int(5, 9);
+        const k = Rand.nonZeroInt(-6, 6);
+        const sumVal = 2 * a * a + 2 * k;
+        const correct = `$${k}$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="30" y1="155" x2="330" y2="155" stroke="#0f172a" stroke-width="1.3" />
+            <line x1="160" y1="190" x2="160" y2="20" stroke="#0f172a" stroke-width="1.3" />
+            <path d="M 65 36 Q 135 235 265 26" fill="none" stroke="#1d4ed8" stroke-width="2" />
+            <circle cx="98" cy="112" r="4" fill="#dc2626" />
+            <circle cx="222" cy="70" r="4" fill="#dc2626" />
+            <text x="98" y="172" class="svg-label" text-anchor="middle">−${a}</text>
+            <text x="222" y="172" class="svg-label" text-anchor="middle">${a}</text>
+            <text x="172" y="138" class="svg-label">k</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 8,
+          section: 'A',
+          topic: 'Functions',
+          svg,
+          stem: `Let $f(x) = x^2 + ${b}x + k$, where $k$ is a constant. If $f(${a}) + f(-${a}) = ${sumVal}$, find $k$.`,
+          correct,
+          distractors: [`$${-k}$`, `$${2 * k}$`, `$${k + 4}$`],
+          hint: `Notice that the linear terms $+${b}(${a})$ and $+${b}(-${a})$ cancel out when adding $f(${a}) + f(-${a})$.`,
+          explanation: `$f(${a}) + f(-${a}) = (${a}^2 + ${b}(${a}) + k) + ((-${a})^2 + ${b}(-${a}) + k) = ${2 * a * a} + 2k = ${sumVal} \\implies 2k = ${2 * k} \\implies k = ${k}$.`
+        });
+      });
+
+      // Q9: Factor Theorem & Odd Polynomial Symmetry: p(x) = nx^3 - 3nx + c
+      addQ(() => {
+        const c = Rand.pick([24, 36, 48]);
+        const p3 = 2 * c;
+        const correct = `$${p3}$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="30" y1="115" x2="330" y2="115" stroke="#0f172a" stroke-width="1.3" />
+            <line x1="180" y1="190" x2="180" y2="20" stroke="#0f172a" stroke-width="1.3" />
+            <path d="M 75 182 C 130 20, 230 185, 285 32" fill="none" stroke="#1d4ed8" stroke-width="2" />
+            <circle cx="101" cy="115" r="4" fill="#16a34a" />
+            <text x="101" y="135" class="svg-label" fill="#16a34a" text-anchor="middle">x = −3</text>
+            <circle cx="259" cy="58" r="4" fill="#dc2626" />
+            <text x="259" y="42" class="svg-label" fill="#dc2626" text-anchor="middle">p(3) = ${p3}</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 9,
+          section: 'A',
+          topic: 'Factor Theorem',
+          svg,
+          stem: `Let $p(x) = nx^3 - 3nx + ${c}$, where $n$ is a constant. If $x + 3$ is a factor of $p(x)$, then $p(3) =$`,
+          correct,
+          distractors: [`$0$`, `$2$`, `$-2$`],
+          hint: `Use $p(-3) = 0$ to find the value of $-27n + 9n$, and observe that $p(3) = 27n - 9n + ${c}$.`,
+          explanation: `By Factor Theorem, $p(-3) = n(-3)^3 - 3n(-3) + ${c} = -18n + ${c} = 0 \\implies 18n = ${c}$. Therefore, $p(3) = n(3)^3 - 3n(3) + ${c} = 18n + ${c} = ${c} + ${c} = ${p3}$.`
+        });
+      });
+
+      // Q10: Compound Interest (Half-Yearly)
+      addQ(() => {
+        const P = Rand.pick([30000, 40000, 50000]);
+        const rate = Rand.pick([3, 4, 6]);
+        const years = Rand.pick([4, 5]);
+        const n = years * 2;
+        const rHalf = rate / 200;
+        const amt = Math.round(P * Math.pow(1 + rHalf, n));
+        const simpleAmt = Math.round(P * (1 + (rate / 100) * years));
+        const annualAmt = Math.round(P * Math.pow(1 + rate / 100, years));
+        const wrongAmt = Math.round(P * Math.pow(1 + rate / 100, n));
+        const correct = `$\\$${amt.toLocaleString()}$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="45" y1="108" x2="315" y2="108" stroke="#0f172a" stroke-width="1.7" />
+            <circle cx="45" cy="108" r="4.5" fill="#1d4ed8" />
+            <circle cx="112.5" cy="108" r="3.5" fill="#64748b" />
+            <circle cx="180" cy="108" r="3.5" fill="#64748b" />
+            <circle cx="315" cy="108" r="4.5" fill="#16a34a" />
+            <text x="45" y="82" class="svg-label-upright" fill="#1d4ed8" text-anchor="middle">$${P.toLocaleString()}</text>
+            <text x="315" y="82" class="svg-label" fill="#16a34a" text-anchor="middle">Amount ?</text>
+            <text x="45" y="132" class="svg-label-upright" text-anchor="middle">t = 0</text>
+            <text x="112.5" y="132" class="svg-label-upright" text-anchor="middle">H1</text>
+            <text x="180" y="132" class="svg-label-upright" text-anchor="middle">H2</text>
+            <text x="247.5" y="132" class="svg-label-upright" text-anchor="middle">···</text>
+            <text x="315" y="132" class="svg-label-upright" text-anchor="middle">${n} half-years</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 10,
+          section: 'A',
+          topic: 'Compound Interest',
+          svg,
+          stem: `A sum of $\\$${P.toLocaleString()}$ is deposited at an interest rate of $${rate}\\%$ per annum for $${years}$ years, compounded half-yearly. Find the amount correct to the nearest dollar.`,
+          correct,
+          distractors: [
+            `$\\$${simpleAmt.toLocaleString()}$`,
+            `$\\$${annualAmt.toLocaleString()}$`,
+            `$\\$${wrongAmt.toLocaleString()}$`
+          ],
+          hint: `Compounded half-yearly means $2$ periods per year: rate per period $= \\dfrac{${rate}\\%}{2} = ${rate / 2}\\%$ and total periods $= ${years} \\times 2 = ${n}$.`,
+          explanation: `Amount $= ${P} \\times \\left(1 + \\dfrac{${rate}\\%}{2}\\right)^{${years} \\times 2} = ${P}(1 + ${rHalf})^{${n}} \\approx \\$${amt.toLocaleString()}$.`
+        });
+      });
+
+      // Q11: Ratios in Three Variables: (alpha + 2beta) : (beta + 2gamma) : (gamma + 2alpha) = 4 : 9 : 5
+      addQ(() => {
+        const correct = `$2 : 5$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <rect x="30" y="55" width="300" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="180" y="88" class="svg-label" fill="#1d4ed8" text-anchor="middle">α + 2β = 4k,   β + 2γ = 9k,   γ + 2α = 5k</text>
+            <text x="180" y="122" class="svg-label" text-anchor="middle">Sum all three ⇒ 3(α + β + γ) = 18k</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 11,
+          section: 'A',
+          topic: 'Ratios & Simultaneous Equations',
+          svg,
+          stem: `If $\\alpha$, $\\beta$ and $\\gamma$ are non-zero constants such that $(\\alpha + 2\\beta) : (\\beta + 2\\gamma) : (\\gamma + 2\\alpha) = 4 : 9 : 5$, then $\\alpha : \\beta =$`,
+          correct,
+          distractors: [`$5 : 2$`, `$128 : 149$`, `$149 : 128$`],
+          hint: `Let $\\alpha + 2\\beta = 4k$, $\\beta + 2\\gamma = 9k$ and $\\gamma + 2\\alpha = 5k$. Add all three equations together to find $\\alpha + \\beta + \\gamma$ in terms of $k$.`,
+          explanation: `Adding the three equations gives $3(\\alpha + \\beta + \\gamma) = 18k \\implies \\alpha + \\beta + \\gamma = 6k$. Subtracting $\\gamma + 2\\alpha = 5k$ yields $\\beta - \\alpha = k$. Substituting $\\beta = \\alpha + k$ into $\\alpha + 2\\beta = 4k$ gives $3\\alpha + 2k = 4k \\implies \\alpha = \\dfrac{2}{3}k$ and $\\beta = \\dfrac{5}{3}k$. Thus $\\alpha : \\beta = 2 : 5$.`
+        });
+      });
+
+      // Q12: Joint & Inverse Variation: z varies directly as x^3 and inversely as y^2
+      addQ(() => {
+        const correct = `$125$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <rect x="40" y="55" width="280" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" />
+            <text x="180" y="88" class="svg-label" fill="#1d4ed8" font-size="16" text-anchor="middle">z = k x³ / y²</text>
+            <text x="180" y="122" class="svg-label-upright" text-anchor="middle">(3, 6, 3) ⇒ k = 4   |   (5, 2, z) ⇒ z = 125</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 12,
+          section: 'A',
+          topic: 'Variations',
+          svg,
+          stem: `It is given that $z$ varies directly as the cube of $x$ and inversely as the square of $y$. When $x = 3$ and $y = 6$, $z = 3$. When $x = 5$ and $y = 2$, $z =$`,
+          correct,
+          distractors: [`$5$`, `$25$`, `$243$`],
+          hint: `Write $z = \\dfrac{kx^3}{y^2}$, substitute $x = 3, y = 6, z = 3$ to find the variation constant $k$, then evaluate at $x = 5, y = 2$.`,
+          explanation: `Let $z = \\dfrac{kx^3}{y^2}$. Substituting $x = 3, y = 6, z = 3$: $3 = \\dfrac{k(27)}{36} \\implies k = 4$. When $x = 5$ and $y = 2$, $z = \\dfrac{4(5)^3}{2^2} = 125$.`
+        });
+      });
+
+      // Q13: Recurrence Sequence: a_{n+2} = 2a_{n+1} + a_n
+      addQ(() => {
+        const a2 = Rand.pick([3, 4]);
+        const x = Rand.pick([7, 8]);
+        const a4 = 2 * x + a2;
+        const a5 = 2 * a4 + x;
+        const a6 = 2 * a5 + a4;
+        const correct = `$${a6}$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="35" y1="158" x2="325" y2="158" stroke="#0f172a" stroke-width="1.3" />
+            <circle cx="72" cy="142" r="4.5" fill="#1d4ed8" />
+            <text x="72" y="122" class="svg-label-upright" text-anchor="middle">a₂=${a2}</text>
+            <circle cx="144" cy="124" r="4" fill="#64748b" />
+            <text x="144" y="104" class="svg-label-upright" text-anchor="middle">a₃=${x}</text>
+            <circle cx="216" cy="92" r="4" fill="#1d4ed8" />
+            <text x="216" y="72" class="svg-label-upright" text-anchor="middle">a₅=${a5}</text>
+            <circle cx="288" cy="52" r="4.5" fill="#dc2626" />
+            <text x="288" y="34" class="svg-label-upright" fill="#dc2626" text-anchor="middle">a₆=${a6}</text>
+            <polyline points="72,142 144,124 216,92 288,52" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4,2" />
+          </svg>
+        `;
+
+        return buildMC({
+          number: 13,
+          section: 'A',
+          topic: 'Sequences',
+          svg,
+          stem: `Let $a_n$ be the $n$th term of a sequence. If $a_2 = ${a2}$, $a_5 = ${a5}$ and $a_{n+2} = 2a_{n+1} + a_n$ for any positive integer $n$, then $a_6 =$`,
+          correct,
+          distractors: [`$${a6 + 2}$`, `$${2 * a6 + a5}$`, `$${2 * a6 + a5 + 4}$`],
+          hint: `Let $a_3 = x$. Express $a_4 = 2x + ${a2}$ and $a_5 = 2a_4 + x$ in terms of $x$ to find $a_3$ and $a_4$, then compute $a_6 = 2a_5 + a_4$.`,
+          explanation: `Let $a_3 = x$. Then $a_4 = 2x + ${a2}$ and $a_5 = 2(2x + ${a2}) + x = 5x + ${2 * a2} = ${a5} \\implies x = ${x}$. Thus $a_4 = ${a4}$ and $a_6 = 2(${a5}) + ${a4} = ${a6}$.`
+        });
+      });
+
+      // Q14: Coordinate Geometry — Straight Line Intercepts: px + qy = 7
+      addQ(() => {
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <defs>
+              <marker id="arrow14_25" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+              </marker>
+            </defs>
+            <line x1="25" y1="175" x2="335" y2="175" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow14_25)" />
+            <line x1="70" y1="198" x2="70" y2="18" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow14_25)" />
+            <text x="328" y="191" class="svg-label">x</text>
+            <text x="52" y="24" class="svg-label">y</text>
+            <text x="52" y="190" class="svg-label">O</text>
+            <line x1="275" y1="170" x2="275" y2="180" stroke="#0f172a" stroke-width="1.5" />
+            <text x="275" y="195" class="svg-label-upright" text-anchor="middle">1</text>
+            <line x1="65" y1="62" x2="75" y2="62" stroke="#0f172a" stroke-width="1.5" />
+            <text x="52" y="66" class="svg-label-upright" text-anchor="end">1</text>
+            <line x1="48" y1="28" x2="262" y2="195" stroke="#1d4ed8" stroke-width="1.9" />
+            <text x="36" y="26" class="svg-label" fill="#1d4ed8">L</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 14,
+          section: 'A',
+          topic: 'Straight Line Graphs',
+          svg,
+          stem: `In the figure, the equation of the straight line $L$ is $px + qy = 7$. Which of the following is/are true?<br/>
+          <span class="inline-block mt-2">I. $p > 7$</span><br/>
+          <span>II. $q > 7$</span><br/>
+          <span>III. $q > p$</span>`,
+          correct: `I only`,
+          distractors: [`II only`, `I and III only`, `II and III only`],
+          hint: `Find the $x$-intercept $\\dfrac{7}{p}$ and $y$-intercept $\\dfrac{7}{q}$ from the graph, and compare them with $1$.`,
+          explanation: `From the graph, the $x$-intercept satisfies $0 < \\dfrac{7}{p} < 1 \\implies p > 7$ (I is true). The $y$-intercept satisfies $\\dfrac{7}{q} > 1 \\implies 0 < q < 7$ (II is false). Combining $p > 7$ and $q < 7$ gives $p > q$ (III is false).`
+        });
+      });
+
+      // Q15: Sector OMN Properties
+      addQ(() => {
+        const O = { x: 180, y: 168 };
+        const R = 115;
+        const p1 = { x: O.x + R * Math.cos(SVGGeo.rad(-145)), y: O.y + R * Math.sin(SVGGeo.rad(-145)) };
+        const p2 = { x: O.x + R * Math.cos(SVGGeo.rad(-35)), y: O.y + R * Math.sin(SVGGeo.rad(-35)) };
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <path d="M ${O.x} ${O.y} L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${R} ${R} 0 0 1 ${p2.x.toFixed(1)} ${p2.y.toFixed(1)} Z"
+              fill="#eff6ff" stroke="#0f172a" stroke-width="1.7" />
+            <line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,3" />
+            ${SVGGeo.drawExactAngleArc(O, p1, p2, 26)}
+            ${SVGGeo.placeExactAngleLabel(O, p1, p2, 42, 'θ')}
+            <text x="${O.x}" y="${O.y + 18}" class="svg-label" text-anchor="middle">O</text>
+            <text x="${(p1.x - 14).toFixed(1)}" y="${(p1.y - 6).toFixed(1)}" class="svg-label">M</text>
+            <text x="${(p2.x + 8).toFixed(1)}" y="${(p2.y - 6).toFixed(1)}" class="svg-label">N</text>
+            <text x="${((O.x + p2.x) / 2 + 28).toFixed(1)}" y="${((O.y + p2.y) / 2 + 12).toFixed(1)}" class="svg-label-upright">12 cm</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 15,
+          section: 'A',
+          topic: 'Mensuration (Sectors)',
+          svg,
+          stem: `The perimeter of the sector $OMN$ is $46\\text{ cm}$, where $O$ is the centre of the sector $OMN$. If the radius of the sector $OMN$ is $12\\text{ cm}$, which of the following are true?<br/>
+          <span class="inline-block mt-2">I. The area of the sector $OMN$ is $132\\pi\\text{ cm}^2$.</span><br/>
+          <span>II. The perimeter of $\\triangle OMN$ is less than $46\\text{ cm}$.</span><br/>
+          <span>III. The angle of the sector $OMN$ is greater than $100^\\circ$.</span>`,
+          correct: `II and III only`,
+          distractors: [`I and II only`, `I and III only`, `I, II and III`],
+          hint: `Arc length $\\widehat{MN} = 46 - 2(12) = 22\\text{ cm}$. Compare the straight chord $MN$ with the curved arc $\\widehat{MN}$, and compute $\\theta = \\dfrac{22}{12}\\text{ rad}$.`,
+          explanation: `Arc length $\\ell = 46 - 2(12) = 22\\text{ cm}$. Sector area $= \\dfrac{1}{2}(12)(22) = 132\\text{ cm}^2$ (no $\\pi$, so I is false). Chord $MN < \\text{arc } \\widehat{MN} = 22\\text{ cm}$, so perimeter of $\\triangle OMN < 46\\text{ cm}$ (II is true). Angle $\\theta = \\dfrac{22}{12} \\times \\dfrac{180^\\circ}{\\pi} \\approx 105.0^\\circ > 100^\\circ$ (III is true).`
+        });
+      });
+
+      // Q16: Cylinder & Sphere Mensuration
+      addQ(() => {
+        const cyl = Rand.pick([
+          { r: 6, h: 35, tsa: 492, vol: 288 },
+          { r: 3, h: 20, tsa: 138, vol: 36 },
+          { r: 9, h: 25, tsa: 612, vol: 972 }
+        ]);
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <ellipse cx="105" cy="40" rx="48" ry="13" fill="#eff6ff" stroke="#0f172a" stroke-width="1.5" />
+            <path d="M 57 40 L 57 162 A 48 13 0 0 0 153 162 L 153 40" fill="#eff6ff" fill-opacity="0.5" stroke="#0f172a" stroke-width="1.5" />
+            <ellipse cx="105" cy="162" rx="48" ry="13" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="105" y1="40" x2="153" y2="40" stroke="#1d4ed8" stroke-width="1.5" />
+            <text x="129" y="31" class="svg-label" fill="#1d4ed8" text-anchor="middle">r</text>
+            <text x="34" y="102" class="svg-label-upright" text-anchor="middle">${cyl.h} cm</text>
+            <circle cx="265" cy="102" r="52" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" />
+            <ellipse cx="265" cy="102" rx="52" ry="14" fill="none" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="265" y1="102" x2="317" y2="102" stroke="#dc2626" stroke-width="1.5" />
+            <text x="291" y="92" class="svg-label" fill="#dc2626" text-anchor="middle">r</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 16,
+          section: 'A',
+          topic: 'Mensuration (Cylinder & Sphere)',
+          svg,
+          stem: `The height and the total surface area of a solid right circular cylinder are $${cyl.h}\\text{ cm}$ and $${cyl.tsa}\\pi\\text{ cm}^2$ respectively. If the radius of a solid sphere is equal to the base radius of the circular cylinder, then the volume of the sphere is`,
+          correct: `$${cyl.vol}\\pi\\text{ cm}^3$`,
+          distractors: [
+            `$${cyl.vol / 2}\\pi\\text{ cm}^3$`,
+            `$${cyl.vol * 2}\\pi\\text{ cm}^3$`,
+            `$${cyl.vol * 3}\\pi\\text{ cm}^3$`
+          ],
+          hint: `Use Total Surface Area of cylinder $= 2\\pi r^2 + 2\\pi r h = ${cyl.tsa}\\pi$ to solve for $r$, then find $\\dfrac{4}{3}\\pi r^3$.`,
+          explanation: `$2\\pi r^2 + 2\\pi r(${cyl.h}) = ${cyl.tsa}\\pi \\implies r^2 + ${cyl.h}r - ${cyl.tsa / 2} = 0 \\implies r = ${cyl.r}\\text{ cm}$. Volume of sphere $= \\dfrac{4}{3}\\pi (${cyl.r})^3 = ${cyl.vol}\\pi\\text{ cm}^3$.`
+        });
+      });
+
+      // Q17: Parallelogram Area Ratios
+      addQ(() => {
+        const mult = Rand.pick([1, 2]);
+        const areaCGH = 16 * mult;
+        const D = { x: 65, y: 78 };
+        const C = { x: 265, y: 78 };
+        const A = { x: 40, y: 182 };
+        const B = { x: 240, y: 182 };
+        const E = { x: A.x + 0.25 * (B.x - A.x), y: A.y };
+        const F = { x: A.x + 0.4 * (D.x - A.x), y: A.y + 0.4 * (D.y - A.y) };
+        const G = { x: D.x + (2 / 3) * (C.x - D.x), y: D.y };
+        const H = { x: B.x + (5 / 3) * (C.x - B.x), y: B.y + (5 / 3) * (C.y - B.y) };
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}" fill="#ffffff" stroke="#0f172a" stroke-width="1.6" />
+            <line x1="${E.x.toFixed(1)}" y1="${E.y.toFixed(1)}" x2="${F.x.toFixed(1)}" y2="${F.y.toFixed(1)}" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="${E.x.toFixed(1)}" y1="${E.y.toFixed(1)}" x2="${H.x.toFixed(1)}" y2="${H.y.toFixed(1)}" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="${C.x}" y1="${C.y}" x2="${H.x.toFixed(1)}" y2="${H.y.toFixed(1)}" stroke="#0f172a" stroke-width="1.5" />
+            ${SVGGeo.placeVertexLabel(A, C, 15, 'A')}
+            ${SVGGeo.placeVertexLabel(B, D, 15, 'B')}
+            <text x="${C.x + 12}" y="${C.y + 4}" class="svg-label">C</text>
+            ${SVGGeo.placeVertexLabel(D, B, 15, 'D')}
+            <text x="${E.x.toFixed(1)}" y="${E.y + 15}" class="svg-label" text-anchor="middle">E</text>
+            <text x="${(F.x - 13).toFixed(1)}" y="${F.y.toFixed(1)}" class="svg-label">F</text>
+            <text x="${(G.x - 4).toFixed(1)}" y="${G.y - 10}" class="svg-label">G</text>
+            ${SVGGeo.placeVertexLabel(H, A, 14, 'H')}
+          </svg>
+        `;
+        return buildMC({
+          number: 17,
+          section: 'A',
+          topic: 'Parallelograms & Area Ratios',
+          svg,
+          stem: `In the figure, $ABCD$ is a parallelogram. Let $E$, $F$ and $G$ be points lying on $AB$, $AD$ and $CD$ respectively such that $BE = 3AE$, $2DF = 3AF$ and $DG = 2CG$. It is given that $BC$ produced and $EG$ produced meet at the point $H$. If the area of $\\triangle CGH$ is $${areaCGH}\\text{ cm}^2$, then the area of the quadrilateral $DFEG$ is`,
+          correct: `$${49 * mult}\\text{ cm}^2$`,
+          distractors: [`$${46 * mult}\\text{ cm}^2$`, `$${105 * mult}\\text{ cm}^2$`, `$${115 * mult}\\text{ cm}^2$`],
+          hint: `Use $\\triangle HCG \\sim \\triangle HBE$ with ratio $CG : BE = \\dfrac{1}{3} : \\dfrac{3}{4} = 4 : 9$ to find the area of $\\triangle HBE$ and hence parallelogram $ABCD$.`,
+          explanation: `Let $AB = CD = 12k$; then $AE = 3k$, $BE = 9k$, $DG = 8k$, $CG = 4k$. Since $\\triangle HCG \\sim \\triangle HBE$, $\\text{Area}(\\triangle HBE) = \\left(\\dfrac{9}{4}\\right)^2(${areaCGH}) = ${81 * mult}\\text{ cm}^2$, so $\\text{Area}(EBCG) = ${81 * mult} - ${areaCGH} = ${65 * mult}\\text{ cm}^2$. Since $\\text{Area}(EBCG) = \\left(\\dfrac{3}{8} + \\dfrac{1}{6}\\right)\\text{Area}(ABCD) = \\dfrac{13}{24}\\text{Area}(ABCD)$, we get $\\text{Area}(ABCD) = ${120 * mult}\\text{ cm}^2$. Then $\\text{Area}(AEGD) = ${120 * mult} - ${65 * mult} = ${55 * mult}\\text{ cm}^2$, and $\\text{Area}(\\triangle AEF) = \\dfrac{1}{2}\\left(\\dfrac{1}{4}\\right)\\left(\\dfrac{2}{5}\\right)(${120 * mult}) = ${6 * mult}\\text{ cm}^2$. Hence $\\text{Area}(DFEG) = ${55 * mult} - ${6 * mult} = ${49 * mult}\\text{ cm}^2$.`
+        });
+      });
+
+      // Q18: Converse of Pythagoras & Similar Triangles: WY : XY = XY : YZ
+      addQ(() => {
+        const W = { x: 48, y: 176 };
+        const Z = { x: 124, y: 176 };
+        const Y = { x: 312, y: 176 };
+        const X = { x: 124, y: 38 };
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <polygon points="${W.x},${W.y} ${Y.x},${Y.y} ${X.x},${X.y}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6" />
+            <line x1="${X.x}" y1="${X.y}" x2="${Z.x}" y2="${Z.y}" stroke="#1d4ed8" stroke-width="1.6" />
+            <text x="38" y="192" class="svg-label">W</text>
+            <text x="124" y="194" class="svg-label" text-anchor="middle">Z</text>
+            <text x="315" y="192" class="svg-label">Y</text>
+            <text x="124" y="24" class="svg-label" text-anchor="middle">X</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 18,
+          section: 'A',
+          topic: 'Similar Triangles & Pythagoras',
+          svg,
+          stem: `The figure shows the triangle $WXY$. Let $Z$ be a point lying on $WY$ such that $WY : XY = XY : YZ$. If $WX = 65\\text{ cm}$, $WZ = 25\\text{ cm}$ and $XZ = 60\\text{ cm}$, then $XY =$`,
+          correct: `$156\\text{ cm}$`,
+          distractors: [`$131\\text{ cm}$`, `$144\\text{ cm}$`, `$169\\text{ cm}$`],
+          hint: `Check $WZ^2 + XZ^2 = 25^2 + 60^2 = 65^2 = WX^2$ to prove $\\angle XZW = 90^\\circ$, and note $\\triangle WXY \\sim \\triangle XZY$ (ratio of 2 sides, inc. $\\angle Y$).`,
+          explanation: `Since $25^2 + 60^2 = 4225 = 65^2$, $\\angle XZW = 90^\\circ$ (converse of Pythagoras' theorem), so $\\angle XZY = 90^\\circ$. Also $WY : XY = XY : YZ$ with common $\\angle Y$ implies $\\triangle WXY \\sim \\triangle XZY$, so $\\angle WXY = 90^\\circ$. By similar triangles $\\triangle WZX \\sim \\triangle XZY$, $\\dfrac{XY}{WX} = \\dfrac{XZ}{WZ} \\implies XY = 65 \\times \\dfrac{60}{25} = 156\\text{ cm}$.`
+        });
+      });
+
+      // Q19: Square & Rhombus Geometry: ABCD square, CDEF rhombus
+      addQ(() => {
+        const sA = { x: 305, y: 186 };
+        const sB = { x: 210, y: 186 };
+        const sC = { x: 210, y: 98 };
+        const sD = { x: 305, y: 98 };
+        const sF = { x: 145, y: 40 };
+        const sE = { x: 240, y: 40 };
+        const sG = { x: 38, y: 16 };
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <polygon points="${sA.x},${sA.y} ${sB.x},${sB.y} ${sC.x},${sC.y} ${sD.x},${sD.y}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6" />
+            <polygon points="${sC.x},${sC.y} ${sD.x},${sD.y} ${sE.x},${sE.y} ${sF.x},${sF.y}" fill="#eff6ff" fill-opacity="0.7" stroke="#0f172a" stroke-width="1.6" />
+            <line x1="${sA.x}" y1="${sA.y}" x2="${sF.x}" y2="${sF.y}" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="${sD.x}" y1="${sD.y}" x2="${sG.x}" y2="${sG.y}" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="${sB.x}" y1="${sB.y}" x2="${sG.x}" y2="${sG.y}" stroke="#1d4ed8" stroke-width="1.5" />
+            <line x1="${sB.x}" y1="${sB.y}" x2="${sF.x}" y2="${sF.y}" stroke="#1d4ed8" stroke-width="1.5" />
+            ${SVGGeo.drawParallelArrows(sA, sF, 1)}
+            ${SVGGeo.drawParallelArrows(sB, sG, 1)}
+            <text x="${sA.x + 8}" y="${sA.y + 4}" class="svg-label">A</text>
+            <text x="${sB.x - 4}" y="${sB.y + 15}" class="svg-label">B</text>
+            <text x="${sC.x - 14}" y="${sC.y + 4}" class="svg-label">C</text>
+            <text x="${sD.x + 8}" y="${sD.y + 4}" class="svg-label">D</text>
+            <text x="${sE.x + 6}" y="${sE.y - 6}" class="svg-label">E</text>
+            <text x="${sF.x}" y="${sF.y - 10}" class="svg-label">F</text>
+            <text x="${sG.x - 12}" y="${sG.y + 6}" class="svg-label">G</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 19,
+          section: 'A',
+          topic: 'Polygons & Congruence',
+          svg,
+          stem: `In the figure, $ABCD$ is a square. Let $E$ be a point such that $CDEF$ is a rhombus, where $F$ is a point lying on $AC$ produced. $DF$ is produced to the point $G$ such that $AF // BG$. Which of the following are true?<br/>
+          <span class="inline-block mt-2">I. $DF = FG$</span><br/>
+          <span>II. $\\triangle BFG \\sim \\triangle DEF$</span><br/>
+          <span>III. $\\angle ABG + \\angle BFD = 180^\\circ$</span>`,
+          correct: `I and III only`,
+          distractors: [`I and II only`, `II and III only`, `I, II and III`],
+          hint: `In square $ABCD$, $\\angle ACD = 45^\\circ$, so $\\angle FCD = 135^\\circ$. Since $CDEF$ is a rhombus, $CF = CD = BC$ and $\\angle CFD = 22.5^\\circ$.`,
+          explanation: `Since $CF = CD = BC$ and $\\angle BCF = 135^\\circ = \\angle DCF$, $\\triangle BCF \\cong \\triangle DCF$ (SAS), giving $BF = DF$ and $\\angle BFC = \\angle DFC = 22.5^\\circ$. Since $AF // BG$, $\\angle FBG = \\angle BFC = 22.5^\\circ$ and $\\angle BGF = \\angle DFC = 22.5^\\circ$, so $FG = BF = DF$ (I true). $\\triangle BFG$ has angles $22.5^\\circ, 22.5^\\circ, 135^\\circ$ while $\\triangle DEF$ has angles $67.5^\\circ, 67.5^\\circ, 45^\\circ$ (II false). Also $\\angle ABG + \\angle BFD = (45^\\circ + 90^\\circ) + 45^\\circ = 180^\\circ$ (III true).`
+        });
+      });
+
+      // Q20: Trapezium Trigonometry
+      addQ(() => {
+        const S = { x: 95, y: 55 };
+        const R = { x: 215, y: 55 };
+        const P = { x: 45, y: 155 };
+        const Q = { x: 315, y: 155 };
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <polygon points="${P.x},${P.y} ${Q.x},${Q.y} ${R.x},${R.y} ${S.x},${S.y}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6" />
+            ${SVGGeo.drawParallelArrows(S, R, 1)}
+            ${SVGGeo.drawParallelArrows(P, Q, 1)}
+            ${SVGGeo.drawExactAngleArc(S, P, R, 18)}
+            ${SVGGeo.placeExactAngleLabel(S, P, R, 33, '120°', { className: 'svg-label-upright' })}
+            ${SVGGeo.drawExactAngleArc(R, S, Q, 18)}
+            ${SVGGeo.placeExactAngleLabel(R, S, Q, 34, '150°', { className: 'svg-label-upright' })}
+            <text x="36" y="168" class="svg-label">P</text>
+            <text x="320" y="168" class="svg-label">Q</text>
+            <text x="218" y="42" class="svg-label">R</text>
+            <text x="90" y="42" class="svg-label">S</text>
+            <text x="155" y="40" class="svg-label-upright" text-anchor="middle">53 cm</text>
+            <text x="54" y="102" class="svg-label-upright" text-anchor="end">41 cm</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 20,
+          section: 'A',
+          topic: 'Trigonometry in Polygons',
+          svg,
+          stem: `It is given that $PQRS$ is a trapezium with $PQ // SR$. If $PS = 41\\text{ cm}$, $RS = 53\\text{ cm}$, $\\angle PSR = 120^\\circ$ and $\\angle QRS = 150^\\circ$, then $PQ =$`,
+          correct: `$135\\text{ cm}$`,
+          distractors: [`$82\\text{ cm}$`, `$100\\text{ cm}$`, `$106\\text{ cm}$`],
+          hint: `Drop perpendiculars from $S$ and $R$ onto $PQ$ (or draw a line through $R$ parallel to $SP$) to form a $30^\\circ - 60^\\circ - 90^\\circ$ triangle.`,
+          explanation: `Since $PQ // SR$, $\\angle SPQ = 180^\\circ - 120^\\circ = 60^\\circ$ and $\\angle RQP = 180^\\circ - 150^\\circ = 30^\\circ$. Dropping perpendiculars $SM \\perp PQ$ and $RN \\perp PQ$: $PM = 41\\cos 60^\\circ = 20.5\\text{ cm}$, height $h = 41\\sin 60^\\circ = \\dfrac{41\\sqrt{3}}{2}\\text{ cm}$, and $NQ = \\dfrac{h}{\\tan 30^\\circ} = 61.5\\text{ cm}$. Thus $PQ = 20.5 + 53 + 61.5 = 135\\text{ cm}$.`
+        });
+      });
+
+      // Q21: Rectangle & Right Triangle Distance
+      addQ(() => {
+        const A = { x: 55, y: 180 };
+        const D = { x: 305, y: 180 };
+        const B = { x: 55, y: 32 };
+        const C = { x: 305, y: 32 };
+        const E = { x: 215, y: 108 };
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <rect x="${B.x}" y="${B.y}" width="${C.x - B.x}" height="${A.y - B.y}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6" />
+            <polyline points="${A.x},${A.y} ${E.x},${E.y} ${D.x},${D.y}" fill="#eff6ff" stroke="#0f172a" stroke-width="1.6" />
+            ${SVGGeo.drawExactRightAngle(E, A, D, 12)}
+            <text x="40" y="187" class="svg-label">A</text>
+            <text x="40" y="34" class="svg-label">B</text>
+            <text x="313" y="34" class="svg-label">C</text>
+            <text x="313" y="187" class="svg-label">D</text>
+            <text x="${E.x}" y="${E.y - 12}" class="svg-label" text-anchor="middle">E</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 21,
+          section: 'A',
+          topic: 'Pythagoras & Area Method',
+          svg,
+          stem: `In the figure, $ABCD$ is a rectangle. It is given that $AE = 20\\text{ cm}$ and $\\angle AED = 90^\\circ$. If the area of $\\triangle ADE$ is $150\\text{ cm}^2$, then the perpendicular distance from $E$ to $CD$ is`,
+          correct: `$9\\text{ cm}$`,
+          distractors: [`$8\\text{ cm}$`, `$12\\text{ cm}$`, `$15\\text{ cm}$`],
+          hint: `First find $DE$ from $\\dfrac{1}{2}(AE)(DE) = 150$, then find $AD$ by Pythagoras' theorem and project $DE$ onto $AD$.`,
+          explanation: `$\\dfrac{1}{2}(20)(DE) = 150 \\implies DE = 15\\text{ cm}$. By Pythagoras' theorem, $AD = \\sqrt{20^2 + 15^2} = 25\\text{ cm}$. Since $\\angle EDC = 90^\\circ - \\angle EDA = \\angle EAD$, the perpendicular distance from $E$ to $CD$ is $DE\\sin\\angle EDC = DE\\cos\\angle EDA = 15 \\times \\dfrac{15}{25} = 9\\text{ cm}$.`
+        });
+      });
+
+      // Q22: Circle Geometry — Cyclic Pentagon with Parallel Chord & Angle Bisector
+      addQ(() => {
+        const cx = 180, cy = 105, R = 80;
+        const ptC = (degA) => ({
+          x: cx + R * Math.cos(SVGGeo.rad(degA)),
+          y: cy + R * Math.sin(SVGGeo.rad(degA))
+        });
+        const V = ptC(-125);
+        const U = ptC(-174);
+        const T = ptC(112);
+        const S = ptC(18);
+        const Rpt = ptC(-16);
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <circle cx="${cx}" cy="${cy}" r="${R}" fill="#ffffff" stroke="#0f172a" stroke-width="1.6" />
+            <polygon points="${Rpt.x.toFixed(1)},${Rpt.y.toFixed(1)} ${S.x.toFixed(1)},${S.y.toFixed(1)} ${T.x.toFixed(1)},${T.y.toFixed(1)} ${U.x.toFixed(1)},${U.y.toFixed(1)} ${V.x.toFixed(1)},${V.y.toFixed(1)}" fill="none" stroke="#0f172a" stroke-width="1.6" />
+            <line x1="${U.x.toFixed(1)}" y1="${U.y.toFixed(1)}" x2="${Rpt.x.toFixed(1)}" y2="${Rpt.y.toFixed(1)}" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="${T.x.toFixed(1)}" y1="${T.y.toFixed(1)}" x2="${Rpt.x.toFixed(1)}" y2="${Rpt.y.toFixed(1)}" stroke="#0f172a" stroke-width="1.5" />
+            ${SVGGeo.drawParallelArrows(V, U, 1)}
+            ${SVGGeo.drawParallelArrows(T, Rpt, 1)}
+            ${SVGGeo.drawExactAngleArc(U, T, Rpt, 22)}
+            ${SVGGeo.placeVertexLabel(V, { x: cx, y: cy }, 15, 'V')}
+            ${SVGGeo.placeVertexLabel(U, { x: cx, y: cy }, 16, 'U')}
+            ${SVGGeo.placeVertexLabel(T, { x: cx, y: cy }, 16, 'T')}
+            ${SVGGeo.placeVertexLabel(S, { x: cx, y: cy }, 15, 'S')}
+            ${SVGGeo.placeVertexLabel(Rpt, { x: cx, y: cy }, 15, 'R')}
+          </svg>
+        `;
+        return buildMC({
+          number: 22,
+          section: 'A',
+          topic: 'Circle Geometry (Cyclic Polygons)',
+          svg,
+          stem: `In the figure, $RSTUV$ is a circle. It is given that $RT // VU$ and $RT$ is the angle bisector of $\\angle SRU$. If $\\angle RTS = \\angle URV = 24^\\circ$, then $\\angle RUT =$`,
+          correct: `$48^\\circ$`,
+          distractors: [`$36^\\circ$`, `$65^\\circ$`, `$71^\\circ$`],
+          hint: `Use $RT // VU$ to find $\\angle TUR$, then use the angle bisector $RT$ to get $\\angle SRT = 24^\\circ$, and apply cyclic quadrilateral $RSTU$.`,
+          explanation: `Since $RT // VU$, $\\angle TUR = \\angle URV = 24^\\circ$ (alt. $\\angle$s). Since $RT$ bisects $\\angle SRU$, $\\angle SRT = \\angle TUR = 24^\\circ$. In $\\triangle RST$, $\\angle RST = 180^\\circ - 24^\\circ - 24^\\circ = 132^\\circ$. In cyclic quadrilateral $RSTU$, $\\angle RUT = 180^\\circ - 132^\\circ = 48^\\circ$.`
+        });
+      });
+
+      // Q23: Quadrilateral Trigonometry & Congruence
+      addQ(() => {
+        const A = { x: 145, y: 36 };
+        const C = { x: 145, y: 175 };
+        const D = { x: 42, y: 175 };
+        const B = { x: 315, y: 36 };
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6" />
+            <line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#0f172a" stroke-width="1.5" />
+            ${SVGGeo.drawExactRightAngle(C, D, A, 12)}
+            ${SVGGeo.drawExactRightAngle(A, C, B, 12)}
+            <text x="145" y="22" class="svg-label" text-anchor="middle">A</text>
+            <text x="323" y="40" class="svg-label">B</text>
+            <text x="145" y="193" class="svg-label" text-anchor="middle">C</text>
+            <text x="26" y="180" class="svg-label">D</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 23,
+          section: 'A',
+          topic: 'Trigonometric Ratios',
+          svg,
+          stem: `The figure shows the quadrilateral $ABCD$. If $\\angle ABC = \\angle ADC$ and $\\angle ACD = \\angle BAC = 90^\\circ$, which of the following must be true?`,
+          correct: `$\\tan\\angle ADC = \\dfrac{AC}{AB}$`,
+          distractors: [
+            `$\\tan\\angle ACB = \\dfrac{CD}{BC}$`,
+            `$\\tan\\angle ACB = \\dfrac{AB}{AD}$`,
+            `$\\tan\\angle ADC = \\dfrac{AB}{AD}$`
+          ],
+          hint: `Prove $\\triangle ABC \\cong \\triangle CDA$ using AAS ($\\angle BAC = \\angle DCA = 90^\\circ$, $\\angle ABC = \\angle ADC$, and common side $AC$).`,
+          explanation: `In $\\triangle ABC$ and $\\triangle CDA$, $\\angle BAC = \\angle DCA = 90^\\circ$, $\\angle ABC = \\angle ADC$, and $AC = CA$ (common side). Hence $\\triangle ABC \\cong \\triangle CDA$ (AAS), so $CD = AB$. In right $\\triangle ACD$, $\\tan\\angle ADC = \\dfrac{AC}{CD} = \\dfrac{AC}{AB}$.`
+        });
+      });
+
+      // Q24: Polar Coordinates — Equilateral Triangle XYZ
+      addQ(() => {
+        const O = { x: 85, y: 170 };
+        const X = { x: 165, y: 142 };
+        const Y = { x: 118, y: 28 };
+        const Z = { x: 245, y: 62 };
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="${O.x}" y1="${O.y}" x2="310" y2="${O.y}" stroke="#0f172a" stroke-width="1.3" />
+            <line x1="${O.x}" y1="${O.y}" x2="${X.x}" y2="${X.y}" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2" />
+            <line x1="${O.x}" y1="${O.y}" x2="${Y.x}" y2="${Y.y}" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2" />
+            <line x1="${O.x}" y1="${O.y}" x2="${Z.x}" y2="${Z.y}" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3,2" />
+            <polygon points="${X.x},${X.y} ${Y.x},${Y.y} ${Z.x},${Z.y}" fill="#eff6ff" fill-opacity="0.6" stroke="#0f172a" stroke-width="1.6" />
+            ${SVGGeo.drawTickMarks(X, Y, 1, 8)}
+            ${SVGGeo.drawTickMarks(Y, Z, 1, 8)}
+            ${SVGGeo.drawTickMarks(Z, X, 1, 8)}
+            <text x="68" y="180" class="svg-label">O</text>
+            <text x="172" y="150" class="svg-label-upright">X(1, 20°)</text>
+            <text x="126" y="24" class="svg-label-upright">Y(2, 80°)</text>
+            <text x="252" y="62" class="svg-label-upright" fill="#1d4ed8">Z(r, θ)</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 24,
+          section: 'A',
+          topic: 'Polar Coordinates & Cosine Rule',
+          svg,
+          stem: `The polar coordinates of the points $X$, $Y$ and $Z$ are $(1, 20^\\circ)$, $(2, 80^\\circ)$ and $(r, \\theta)$ respectively, where $20^\\circ < \\theta < 80^\\circ$. If $\\triangle XYZ$ is an equilateral triangle, find $r$.`,
+          correct: `$\\sqrt{7}$`,
+          distractors: [`$\\sqrt{3}$`, `$\\sqrt{5}$`, `$\\sqrt{10}$`],
+          hint: `Notice $\\angle XOY = 80^\\circ - 20^\\circ = 60^\\circ$. Find side length $XY$ by Cosine Rule in $\\triangle OXY$, then compute $OZ$ by Cosine Rule in $\\triangle OXZ$.`,
+          explanation: `In $\\triangle OXY$, $OX = 1$, $OY = 2$, and $\\angle XOY = 80^\\circ - 20^\\circ = 60^\\circ$. By Cosine Rule, $XY^2 = 1^2 + 2^2 - 2(1)(2)\\cos 60^\\circ = 3 \\implies XY = \\sqrt{3}$. Since $OX^2 + XY^2 = 1 + 3 = 4 = OY^2$, $\\angle OXY = 90^\\circ$. Because $\\triangle XYZ$ is equilateral, $XZ = \\sqrt{3}$ and $\\angle ZXY = 60^\\circ$, so $\\angle OXZ = 90^\\circ + 60^\\circ = 150^\\circ$. By Cosine Rule in $\\triangle OXZ$, $r = \\sqrt{1^2 + (\\sqrt{3})^2 - 2(1)(\\sqrt{3})\\cos 150^\\circ} = \\sqrt{1 + 3 + 3} = \\sqrt{7}$.`
+        });
+      });
+
+      // Q25: Locus of Moving Point P such that AP = OA
+      addQ(() => {
+        const O = { x: 130, y: 135 };
+        const A = { x: 185, y: 80 };
+        const rPx = Math.hypot(A.x - O.x, A.y - O.y);
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="40" y1="${O.y}" x2="320" y2="${O.y}" stroke="#0f172a" stroke-width="1.3" />
+            <line x1="${O.x}" y1="190" x2="${O.x}" y2="15" stroke="#0f172a" stroke-width="1.3" />
+            <circle cx="${A.x}" cy="${A.y}" r="${rPx.toFixed(1)}" fill="none" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="4,3" />
+            <line x1="${O.x}" y1="${O.y}" x2="${A.x}" y2="${A.y}" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="${O.x}" cy="${O.y}" r="3.5" fill="#0f172a" />
+            <circle cx="${A.x}" cy="${A.y}" r="3.5" fill="#dc2626" />
+            <text x="${O.x - 14}" y="${O.y + 14}" class="svg-label">O</text>
+            <text x="${A.x + 8}" y="${A.y - 6}" class="svg-label-upright" fill="#dc2626">A(a, 2a)</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 25,
+          section: 'A',
+          topic: 'Locus',
+          svg,
+          stem: `Denote the origin by $O$. The coordinates of the point $A$ are $(a, 2a)$, where $a > 0$. Let $P$ be a moving point in the rectangular coordinate plane such that $AP = OA$. The locus of $P$ is a`,
+          correct: `circle.`,
+          distractors: [`point.`, `rhombus.`, `straight line.`],
+          hint: `Since $A(a, 2a)$ is a fixed point, $OA = \\sqrt{a^2 + (2a)^2} = \\sqrt{5}a$ is a fixed positive constant distance.`,
+          explanation: `$A(a, 2a)$ is a fixed point and $OA = \\sqrt{5}a$ is a constant positive length. The set of all points $P$ maintaining a fixed distance $OA$ from the fixed point $A$ is a circle centred at $A$ with radius $OA$.`
+        });
+      });
+
+      // Q26: Perpendicular Lines & Triangle Area on x-axis
+      addQ(() => {
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="25" y1="162" x2="335" y2="162" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="180" y1="190" x2="180" y2="20" stroke="#0f172a" stroke-width="1.4" />
+            <polygon points="105,162 275,162 215,72" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" />
+            ${SVGGeo.drawExactRightAngle({ x: 215, y: 72 }, { x: 105, y: 162 }, { x: 275, y: 162 }, 11)}
+            <text x="100" y="180" class="svg-label">A</text>
+            <text x="275" y="180" class="svg-label">B</text>
+            <text x="217" y="58" class="svg-label" fill="#1d4ed8" text-anchor="middle">C</text>
+            <text x="166" y="178" class="svg-label">O</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 26,
+          section: 'A',
+          topic: 'Coordinate Geometry (Perpendicular Lines)',
+          svg,
+          stem: `The straight lines $L_1$ and $L_2$ are perpendicular to each other. The equations of $L_1$ and $L_2$ are $3x + 4y - 20 = 0$ and $mx + ny - 20 = 0$ respectively, where $m$ and $n$ are constants. Suppose that $L_1$ and $L_2$ cut the $x$-axis at the points $A$ and $B$ respectively. Let $C$ be the point of intersection of $L_1$ and $L_2$. It is given that $C$ lies above the $x$-axis. If the area of $\\triangle ABC$ is $6$, find $n$.`,
+          correct: `$-9$`,
+          distractors: [`$-12$`, `$9$`, `$12$`],
+          hint: `Since $L_1 \\perp L_2$, write $L_2: 4t x - 3t y - 20 = 0$. Express $AB$ and the $y$-coordinate of $C$ in terms of $t$.`,
+          explanation: `Since $L_1: 3x + 4y = 20$ has slope $-\\dfrac{3}{4}$ and $L_2 \\perp L_1$, $L_2$ has slope $\\dfrac{4}{3}$, so write $L_2: 4tx - 3ty = 20$. Then $x_A = \\dfrac{20}{3}$ and $x_B = \\dfrac{5}{t}$. Intersection $C$ has $y_C = \\dfrac{16t - 12}{5t} > 0$. Setting $\\text{Area}(\\triangle ABC) = \\dfrac{1}{2}\\left|\\dfrac{20}{3} - \\dfrac{5}{t}\\right|\\left(\\dfrac{16t - 12}{5t}\\right) = 6$ gives $t = 3$ (with $y_C = 2.4 > 0$). Hence $n = -3t = -9$.`
+        });
+      });
+
+      // Q27: Equation of a Circle Cutting x-axis: Centre (7, 5), Chord PQ = 24
+      addQ(() => {
+        const cx = 165, cy = 96, rSvg = 72;
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="25" y1="138" x2="335" y2="138" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="75" y1="190" x2="75" y2="15" stroke="#0f172a" stroke-width="1.4" />
+            <circle cx="${cx}" cy="${cy}" r="${rSvg}" fill="#eff6ff" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="1.7" />
+            <line x1="${cx}" y1="${cy}" x2="${cx}" y2="138" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="3,2" />
+            <line x1="${cx}" y1="${cy}" x2="224" y2="138" stroke="#dc2626" stroke-width="1.4" />
+            ${SVGGeo.drawExactRightAngle({ x: cx, y: 138 }, { x: cx, y: cy }, { x: 224, y: 138 }, 9)}
+            <circle cx="${cx}" cy="${cy}" r="3.5" fill="#1d4ed8" />
+            <text x="${cx}" y="${cy - 12}" class="svg-label-upright" fill="#1d4ed8" text-anchor="middle">(7, 5)</text>
+            <text x="102" y="155" class="svg-label">P</text>
+            <text x="228" y="155" class="svg-label">Q</text>
+            <text x="200" y="112" class="svg-label" fill="#dc2626">r</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 27,
+          section: 'A',
+          topic: 'Equations of Circles',
+          svg,
+          stem: `The coordinates of the centre of the circle $C$ are $(7, 5)$. If $C$ cuts the $x$-axis at the points $P$ and $Q$ such that $PQ = 24$, then the equation of $C$ is`,
+          correct: `$x^2 + y^2 - 14x - 10y - 95 = 0$`,
+          distractors: [
+            `$x^2 + y^2 - 14x + 10y - 95 = 0$`,
+            `$x^2 + y^2 + 14x - 10y - 95 = 0$`,
+            `$x^2 + y^2 - 14x - 10y - 119 = 0$`
+          ],
+          hint: `The perpendicular from the centre $(7, 5)$ to the $x$-axis has length $5$ and bisects the chord $PQ = 24$ into two segments of length $12$.`,
+          explanation: `Half-chord $= \\dfrac{24}{2} = 12$ and distance from $(7, 5)$ to the $x$-axis is $5$. By Pythagoras' theorem, $r^2 = 12^2 + 5^2 = 169$. Equation of $C$: $(x - 7)^2 + (y - 5)^2 = 169 \\implies x^2 + y^2 - 14x - 10y - 95 = 0$.`
+        });
+      });
+
+      // Q28: Expected Value of Tokens from Drawing a Card
+      addQ(() => {
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            ${[2, 2, 2, 3, 4, 5]
+              .map(
+                (v, i) => `
+              <rect x="${36 + i * 49}" y="58" width="40" height="56" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" />
+              <text x="${56 + i * 49}" y="86" class="svg-label-upright" font-size="16" font-weight="bold" fill="#1d4ed8" text-anchor="middle" dominant-baseline="central">${v}</text>
+            `
+              )
+              .join('')}
+            <text x="180" y="148" class="svg-label-upright" text-anchor="middle">6 cards in box — draw 1 card at random</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 28,
+          section: 'A',
+          topic: 'Expected Value (Probability)',
+          svg,
+          stem: `A box contains six cards numbered $2, 2, 2, 3, 4$ and $5$ respectively. In a game, a number is randomly drawn from the box and a certain number of tokens will be got according to the following table:<br/>
+          <table class="my-2.5 w-full max-w-md mx-auto text-center border-collapse border border-slate-300 text-sm">
+            <tr class="bg-slate-100"><th class="border border-slate-300 px-3 py-1.5">Number drawn</th><td class="border border-slate-300 px-3 py-1.5">$2$</td><td class="border border-slate-300 px-3 py-1.5">$3$</td><td class="border border-slate-300 px-3 py-1.5">$4$</td><td class="border border-slate-300 px-3 py-1.5">$5$</td></tr>
+            <tr><th class="border border-slate-300 px-3 py-1.5 bg-slate-50">Number of tokens got</th><td class="border border-slate-300 px-3 py-1.5">$10$</td><td class="border border-slate-300 px-3 py-1.5">$15$</td><td class="border border-slate-300 px-3 py-1.5">$25$</td><td class="border border-slate-300 px-3 py-1.5">$50$</td></tr>
+          </table>
+          Find the expected number of tokens got in the game.`,
+          correct: `$20$`,
+          distractors: [`$3$`, `$4$`, `$25$`],
+          hint: `Multiply each token reward by the probability of drawing that number ($\\frac{3}{6}, \\frac{1}{6}, \\frac{1}{6}, \\frac{1}{6}$) and sum them.`,
+          explanation: `Expected tokens $= 10 \\times \\dfrac{3}{6} + 15 \\times \\dfrac{1}{6} + 25 \\times \\dfrac{1}{6} + 50 \\times \\dfrac{1}{6} = \\dfrac{30 + 15 + 25 + 50}{6} = \\dfrac{120}{6} = 20$.`
+        });
+      });
+
+      // Q29: Bar Chart Inter-Quartile Range
+      addQ(() => {
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="60" y1="162" x2="325" y2="162" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="60" y1="162" x2="60" y2="24" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="60" y1="132" x2="320" y2="132" stroke="#cbd5e1" stroke-dasharray="3,2" />
+            <line x1="60" y1="102" x2="320" y2="102" stroke="#cbd5e1" stroke-dasharray="3,2" />
+            <line x1="60" y1="72" x2="320" y2="72" stroke="#cbd5e1" stroke-dasharray="3,2" />
+            <line x1="60" y1="42" x2="320" y2="42" stroke="#cbd5e1" stroke-dasharray="3,2" />
+            <text x="50" y="165" class="svg-label-upright" text-anchor="end">0</text>
+            <text x="50" y="135" class="svg-label-upright" text-anchor="end">2</text>
+            <text x="50" y="105" class="svg-label-upright" text-anchor="end">4</text>
+            <text x="50" y="75" class="svg-label-upright" text-anchor="end">6</text>
+            <text x="50" y="45" class="svg-label-upright" text-anchor="end">8</text>
+            <rect x="78" y="102" width="28" height="60" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.4" />
+            <rect x="128" y="42" width="28" height="120" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.4" />
+            <rect x="178" y="72" width="28" height="90" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.4" />
+            <rect x="228" y="132" width="28" height="30" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.4" />
+            <rect x="278" y="132" width="28" height="30" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.4" />
+            <text x="92" y="179" class="svg-label-upright" text-anchor="middle">3</text>
+            <text x="142" y="179" class="svg-label-upright" text-anchor="middle">4</text>
+            <text x="192" y="179" class="svg-label-upright" text-anchor="middle">5</text>
+            <text x="242" y="179" class="svg-label-upright" text-anchor="middle">6</text>
+            <text x="292" y="179" class="svg-label-upright" text-anchor="middle">7</text>
+            <text x="192" y="198" class="svg-label-upright" text-anchor="middle">Number of books read</text>
+            <text x="20" y="92" class="svg-label-upright" transform="rotate(-90 20 92)" text-anchor="middle">Teachers</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 29,
+          section: 'A',
+          topic: 'Bar Charts & Inter-Quartile Range',
+          svg,
+          stem: `The bar chart below shows the distribution of the numbers of books read by some teachers in a certain month. Find the inter-quartile range of the distribution.`,
+          correct: `$1$`,
+          distractors: [`$2$`, `$3$`, `$4$`],
+          hint: `Total teachers $= 4 + 8 + 6 + 2 + 2 = 22$. Find the 6th datum ($Q_1$) and the 17th datum ($Q_3$) in ascending order.`,
+          explanation: `Total number of teachers $= 4 + 8 + 6 + 2 + 2 = 22$. The lower quartile $Q_1$ is the $6$th datum, which is $4$ (since $4 < 6 \\le 12$). The upper quartile $Q_3$ is the $17$th datum, which is $5$ (since $12 < 17 \\le 18$). Therefore, $\\text{IQR} = Q_3 - Q_1 = 5 - 4 = 1$.`
+        });
+      });
+
+      // Q30: Statistics — Mean, Range, Mode & Median with Unknowns alpha, beta
+      addQ(() => {
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="30" y1="145" x2="330" y2="145" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="65" cy="130" r="4.5" fill="#1d4ed8" />
+            <circle cx="95" cy="130" r="4.5" fill="#1d4ed8" />
+            <circle cx="195" cy="130" r="4.5" fill="#1d4ed8" />
+            <circle cx="195" cy="114" r="4.5" fill="#1d4ed8" />
+            <circle cx="195" cy="98" r="4.5" fill="#1d4ed8" />
+            <circle cx="275" cy="130" r="4.5" fill="#1d4ed8" />
+            <circle cx="168" cy="68" r="5" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <text x="168" y="48" class="svg-label" fill="#dc2626" text-anchor="middle">α + β = 0</text>
+            <text x="65" y="166" class="svg-label-upright" text-anchor="middle">-4</text>
+            <text x="95" y="166" class="svg-label-upright" text-anchor="middle">-3</text>
+            <text x="168" y="166" class="svg-label-upright" text-anchor="middle">0</text>
+            <text x="195" y="166" class="svg-label-upright" text-anchor="middle">1</text>
+            <text x="275" y="166" class="svg-label-upright" text-anchor="middle">4</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 30,
+          section: 'A',
+          topic: 'Measures of Central Tendency & Dispersion',
+          svg,
+          stem: `Consider the following data:<br/>
+          <div class="my-2 font-mono text-center tracking-widest text-base bg-slate-100 py-2 rounded-xl">&alpha; &nbsp; &beta; &nbsp; -4 &nbsp; -3 &nbsp; 1 &nbsp; 1 &nbsp; 1 &nbsp; 4</div>
+          Denote the mode and the median of the above data by $s$ and $t$ respectively. If the mean and the range of the above data are $0$ and $10$ respectively, which of the following are true?<br/>
+          <span class="inline-block mt-2">I. $s = 1$</span><br/>
+          <span>II. $t = -1$</span><br/>
+          <span>III. $\\alpha + \\beta = 0$</span>`,
+          correct: `I and III only`,
+          distractors: [`I and II only`, `II and III only`, `I, II and III`],
+          hint: `Use Mean $= 0$ across all $8$ numbers to find $\\alpha + \\beta$, and use Range $= 10$ to find the minimum and maximum values.`,
+          explanation: `Sum of the 8 numbers $= 0 \\implies \\alpha + \\beta + (-4 - 3 + 1 + 1 + 1 + 4) = 0 \\implies \\alpha + \\beta = 0$ (III is true). With $\\beta = -\\alpha$ and range $= 10$, $\\alpha - (-\\alpha) = 10 \\implies \\{\\alpha, \\beta\\} = \\{-5, 5\\}$. Ordering the data gives $-5, -4, -3, 1, 1, 1, 4, 5$: mode $s = 1$ (I is true), while median $t = \\dfrac{1 + 1}{2} = 1 \\ne -1$ (II is false).`
+        });
+      });
+
+      // -------------------------------------------------------------------------
+      // SECTION B (Questions 31 to 45 — 2025-DSE Paper 2 Style)
+      // -------------------------------------------------------------------------
+
+      // Q31: Hexadecimal to Binary Powers: 3E000000000000_16
+      addQ(() => {
+        const zeros = Rand.pick([11, 12]);
+        const hexStr = '3E' + '0'.repeat(zeros);
+        const lowPow = zeros * 4 + 1;
+        const correct = `$2^{${lowPow + 4}} + 2^{${lowPow + 3}} + 2^{${lowPow + 2}} + 2^{${lowPow + 1}} + 2^{${lowPow}}$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <rect x="28" y="54" width="128" height="48" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" />
+            <text x="92" y="78" class="svg-label-upright" fill="#1d4ed8" font-weight="bold" text-anchor="middle" dominant-baseline="central">3E₁₆ = 0011 1110₂</text>
+            <rect x="166" y="54" width="166" height="48" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2" />
+            <text x="249" y="78" class="svg-label-upright" text-anchor="middle" dominant-baseline="central">${zeros} hex zeros = ${zeros * 4} bits</text>
+            <text x="180" y="138" class="svg-label-upright" text-anchor="middle">Lowest '1' bit sits at power 2^${lowPow}</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 31,
+          section: 'B',
+          topic: 'Number Systems (Hexadecimal)',
+          svg,
+          stem: `$${hexStr}_{16} =$`,
+          correct,
+          distractors: [
+            `$2^{${lowPow + 3}} + 2^{${lowPow + 2}} + 2^{${lowPow + 1}} + 2^{${lowPow}} + 2^{${lowPow - 1}}$`,
+            `$2^{${lowPow + 5}} + 2^{${lowPow + 4}} + 2^{${lowPow + 3}} + 2^{${lowPow + 2}} + 2^{${lowPow + 1}}$`,
+            `$2^{${lowPow + 4}} + 2^{${lowPow + 3}} + 2^{${lowPow + 2}} + 2^{${lowPow}}$`
+          ],
+          hint: `Convert $3\\text{E}_{16}$ into binary: $3_{16} = 0011_2$ and $\\text{E}_{16} = 14_{10} = 1110_2$, followed by $4 \\times ${zeros} = ${zeros * 4}$ zeros.`,
+          explanation: `In binary, $3\\text{E}_{16} = 111110_2$, followed by $${zeros * 4}$ zeros. The five consecutive $1$-bits sit at place values $2^{${lowPow + 4}}$ down to $2^{${lowPow}}$.`
+        });
+      });
+
+      // Q32: L.C.M. of Polynomials
+      addQ(() => {
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <rect x="25" y="45" width="310" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+            <text x="180" y="76" class="svg-label" text-anchor="middle">p² − 4q² = (p − 2q)(p + 2q)</text>
+            <text x="180" y="106" class="svg-label" text-anchor="middle">p³ − 8q³ = (p − 2q)(p² + 2pq + 4q²)</text>
+            <text x="180" y="136" class="svg-label" fill="#1d4ed8" text-anchor="middle">(p + 2q)(p² − 4q²) = (p − 2q)(p + 2q)²</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 32,
+          section: 'B',
+          topic: 'L.C.M. of Polynomials',
+          svg,
+          stem: `The L.C.M. of $p^2 - 4q^2$, $p^3 - 8q^3$ and $(p + 2q)(p^2 - 4q^2)$ is`,
+          correct: `$(p + 2q)^2(p^3 - 8q^3)$`,
+          distractors: [
+            `$p - 2q$`,
+            `$p^2 - 4q^2$`,
+            `$(p + 2q)(p^2 - 4q^2)(p^3 - 8q^3)$`
+          ],
+          hint: `Factorize every polynomial completely into irreducible factors $(p - 2q)$, $(p + 2q)$, and $(p^2 + 2pq + 4q^2)$.`,
+          explanation: `$p^2 - 4q^2 = (p - 2q)(p + 2q)$, $p^3 - 8q^3 = (p - 2q)(p^2 + 2pq + 4q^2)$, and $(p + 2q)(p^2 - 4q^2) = (p - 2q)(p + 2q)^2$. Taking the highest power of each factor gives $(p - 2q)(p + 2q)^2(p^2 + 2pq + 4q^2) = (p + 2q)^2(p^3 - 8q^3)$.`
+        });
+      });
+
+      // Q33: Linear Relation Between log_5(y) and log_25(x)
+      addQ(() => {
+        const yInt = 12;
+        const xInt = Rand.pick([2, 3]);
+        const nVal = -yInt / (2 * xInt);
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="40" y1="158" x2="320" y2="158" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="95" y1="190" x2="95" y2="20" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="68" y1="36" x2="265" y2="180" stroke="#1d4ed8" stroke-width="2" />
+            <circle cx="95" cy="56" r="4" fill="#1d4ed8" />
+            <text x="80" y="56" class="svg-label-upright" fill="#1d4ed8" text-anchor="end">${yInt}</text>
+            <circle cx="235" cy="158" r="4" fill="#1d4ed8" />
+            <text x="235" y="176" class="svg-label-upright" fill="#1d4ed8" text-anchor="middle">${xInt}</text>
+            <text x="315" y="176" class="svg-label-upright" text-anchor="end">log₂₅ x</text>
+            <text x="75" y="24" class="svg-label-upright">log₅ y</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 33,
+          section: 'B',
+          topic: 'Logarithmic Linear Graphs',
+          svg,
+          stem: `It is given that $\\log_5 y$ is a linear function of $\\log_{25} x$. The intercepts on the vertical axis and on the horizontal axis of the graph of the linear function are $${yInt}$ and $${xInt}$ respectively. If $y = mx^n$, then $n =$`,
+          correct: `$${nVal}$`,
+          distractors: [`$-12$`, `$-4$`, `$-1$`],
+          hint: `Convert $\\log_{25} x = \\dfrac{\\log_5 x}{\\log_5 25} = \\dfrac{1}{2}\\log_5 x$ so both axes share the same logarithmic base $5$.`,
+          explanation: `The linear equation is $\\log_5 y = -\\dfrac{${yInt}}{${xInt}}\\log_{25} x + ${yInt} = -${yInt / xInt}\\left(\\dfrac{1}{2}\\log_5 x\\right) + ${yInt} = ${nVal}\\log_5 x + ${yInt}$. Hence $y = 5^{${yInt}} x^{${nVal}}$, giving $n = ${nVal}$.`
+        });
+      });
+
+      // Q34: Graphs of y = log_a(x) and y = a^x (0 < a < 1)
+      addQ(() => {
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="30" y1="152" x2="330" y2="152" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="85" y1="194" x2="85" y2="15" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="52" y1="184" x2="245" y2="20" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+            <path d="M 52 26 C 85 96, 145 138, 310 148" fill="none" stroke="#0f172a" stroke-width="1.8" />
+            <path d="M 92 22 C 102 96, 148 144, 305 186" fill="none" stroke="#1d4ed8" stroke-width="1.8" />
+            <circle cx="134" cy="113" r="4" fill="#dc2626" />
+            <text x="148" y="106" class="svg-label" fill="#dc2626">P</text>
+            <circle cx="180" cy="152" r="4" fill="#1d4ed8" />
+            <text x="180" y="170" class="svg-label" fill="#1d4ed8" text-anchor="middle">Q(1, 0)</text>
+            <text x="70" y="168" class="svg-label">O</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 34,
+          section: 'B',
+          topic: 'Exponential & Logarithmic Graphs',
+          svg,
+          stem: `On the same rectangular coordinate system, the graph of $y = \\log_a x$ cuts the graph of $y = a^x$ and the $x$-axis at the points $P$ and $Q$ respectively, where $a$ is a positive constant. Denote the origin by $O$. Which of the following are true?<br/>
+          <span class="inline-block mt-2">I. $a < 1$</span><br/>
+          <span>II. $OQ > a$</span><br/>
+          <span>III. $\\angle POQ = 45^\\circ$</span>`,
+          correct: `I, II and III`,
+          distractors: [`I and II only`, `I and III only`, `II and III only`],
+          hint: `For $a > 1$, $y = a^x$ and $y = \\log_a x$ never intersect! When $0 < a < 1$, they intersect on the line of reflection $y = x$, and $Q = (1, 0)$.`,
+          explanation: `Since $y = a^x$ and $y = \\log_a x$ intersect, we must have $0 < a < 1$ (I is true). The $x$-intercept of $y = \\log_a x$ is $Q(1, 0)$, so $OQ = 1 > a$ (II is true). Because $y = a^x$ and $y = \\log_a x$ are inverse functions symmetric about $y = x$, their intersection $P$ lies on $y = x$ in Quadrant I, so $\\angle POQ = 45^\\circ$ (III is true).`
+        });
+      });
+
+      // Q35: Powers of Imaginary Unit i: i^9 + i^10 + ... + i^999
+      addQ(() => {
+        const endPow = Rand.pick([998, 999, 1000]);
+        const mod4 = endPow % 4;
+        const ansMap = { 0: '0', 1: 'i', 2: '-1 + i', 3: '-1' };
+        const correct = `$${ansMap[mod4]}$`;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="75" y1="105" x2="285" y2="105" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="180" y1="185" x2="180" y2="25" stroke="#0f172a" stroke-width="1.4" />
+            <circle cx="180" cy="105" r="56" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3" />
+            <circle cx="236" cy="105" r="4" fill="#1d4ed8" />
+            <text x="248" y="98" class="svg-label-upright">1</text>
+            <circle cx="180" cy="49" r="4" fill="#1d4ed8" />
+            <text x="192" y="42" class="svg-label-upright">i</text>
+            <circle cx="124" cy="105" r="4" fill="#1d4ed8" />
+            <text x="106" y="98" class="svg-label-upright">-1</text>
+            <circle cx="180" cy="161" r="4" fill="#1d4ed8" />
+            <text x="194" y="172" class="svg-label-upright">-i</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 35,
+          section: 'B',
+          topic: 'Complex Numbers (Powers of i)',
+          svg,
+          stem: `$i^9 + i^{10} + i^{11} + \\cdots + i^{${endPow}} =$`,
+          correct,
+          distractors: [`$-1$`, `$0$`, `$1$`, `$i$`],
+          hint: `Any $4$ consecutive powers of $i$ sum to $0$ ($i + i^2 + i^3 + i^4 = i - 1 - i + 1 = 0$). Group terms in blocks of $4$ from the start.`,
+          explanation: `Since $i^k + i^{k+1} + i^{k+2} + i^{k+3} = 0$, the terms from $i^9$ to $i^{996}$ ($988 = 4 \\times 247$ terms) cancel to $0$. The remaining tail sums to $${ansMap[mod4]}$.`
+        });
+      });
+
+      // Q36: Linear Programming
+      addQ(() => {
+        const cAdd = Rand.pick([11, 15, 19]);
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="30" y1="175" x2="325" y2="175" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="65" y1="194" x2="65" y2="16" stroke="#0f172a" stroke-width="1.4" />
+            <polygon points="88,148 265,175 265,42" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.7" />
+            <text x="212" y="122" class="svg-label" fill="#1e3a8a" font-weight="bold">D</text>
+            <circle cx="88" cy="148" r="4" fill="#1d4ed8" />
+            <text x="85" y="134" class="svg-label-upright" text-anchor="middle">(1, 3)</text>
+            <circle cx="265" cy="175" r="4" fill="#1d4ed8" />
+            <text x="292" y="190" class="svg-label-upright" text-anchor="middle">(11, -5)</text>
+            <circle cx="265" cy="42" r="4" fill="#dc2626" />
+            <text x="265" y="28" class="svg-label-upright" fill="#dc2626" text-anchor="middle">(11, 44/3)</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 36,
+          section: 'B',
+          topic: 'Linear Programming',
+          svg,
+          stem: `Consider the following system of inequalities:<br/>
+          $$\\begin{cases} x \\le 11 \\\\ 4x + 5y - 19 \\ge 0 \\\\ 7x - 6y + 11 \\le 0 \\end{cases}$$
+          Let $D$ be the region which represents the solution of the above system of inequalities. If $(x, y)$ is a point lying in $D$, then the greatest value of $8x - 6y + ${cAdd}$ is`,
+          correct: `$${118 + cAdd}$`,
+          distractors: [`$1$`, `$15$`, `$${cAdd}$`],
+          hint: `Find the vertices of $D$: $(1, 3)$, $(11, -5)$, and $\\left(11, \\dfrac{44}{3}\\right)$, and evaluate $8x - 6y + ${cAdd}$ at each vertex.`,
+          explanation: `The three boundary lines intersect at $(1, 3)$, $(11, -5)$, and $\\left(11, \\dfrac{44}{3}\\right)$. Testing $8x - 6y + ${cAdd}$: at $(11, -5)$, $8(11) - 6(-5) + ${cAdd} = ${118 + cAdd}$; at $(1, 3)$, $-10 + ${cAdd}$; at $\\left(11, \\dfrac{44}{3}\\right)$, ${cAdd}$. Thus the greatest value is $${118 + cAdd}$.`
+        });
+      });
+
+      // Q37: Arithmetic & Geometric Sequences: p, q, r arithmetic sequence
+      addQ(() => {
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="45" y1="108" x2="315" y2="108" stroke="#0f172a" stroke-width="1.6" />
+            <circle cx="85" cy="108" r="4.5" fill="#1d4ed8" />
+            <circle cx="180" cy="108" r="4.5" fill="#1d4ed8" />
+            <circle cx="275" cy="108" r="4.5" fill="#1d4ed8" />
+            <text x="85" y="84" class="svg-label" text-anchor="middle">p</text>
+            <text x="180" y="84" class="svg-label" text-anchor="middle">q = p + d</text>
+            <text x="275" y="84" class="svg-label" text-anchor="middle">r = p + 2d</text>
+            <text x="132.5" y="132" class="svg-label-upright" fill="#1d4ed8" text-anchor="middle">+d</text>
+            <text x="227.5" y="132" class="svg-label-upright" fill="#1d4ed8" text-anchor="middle">+d</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 37,
+          section: 'B',
+          topic: 'Arithmetic & Geometric Sequences',
+          svg,
+          stem: `Let $p, q$ and $r$ be non-zero real numbers. If $p, q, r$ is an arithmetic sequence, which of the following must be true?<br/>
+          <span class="inline-block mt-2">I. $3^p, 3^q, 3^r$ is a geometric sequence.</span><br/>
+          <span>II. $\\dfrac{5}{p}, \\dfrac{5}{q}, \\dfrac{5}{r}$ is a geometric sequence.</span><br/>
+          <span>III. $p - q, q - r, r - p$ is an arithmetic sequence.</span>`,
+          correct: `I only`,
+          distractors: [`II only`, `I and III only`, `II and III only`],
+          hint: `Let $q = p + d$ and $r = p + 2d$. Test common ratios for I and II, and check whether $(q - r) - (p - q) = (r - p) - (q - r)$ for III.`,
+          explanation: `Let $q = p + d$ and $r = p + 2d$. For I: $\\dfrac{3^q}{3^p} = 3^d = \\dfrac{3^r}{3^q}$, so $3^p, 3^q, 3^r$ is a geometric sequence (I true). For II: if $p=1, q=2, r=3$, $\\frac{5}{1}, \\frac{5}{2}, \\frac{5}{3}$ has non-constant ratio (II false). For III: $(p-q, q-r, r-p) = (-d, -d, 2d)$, which is not an arithmetic sequence for $d \\ne 0$ (III false). Hence only I must be true.`
+        });
+      });
+
+      // Q38: Circle Geometry — Diameter AC & Tangent TD
+      addQ(() => {
+        const bec = Rand.int(92, 102);
+        const cdt = Rand.int(38, 44);
+        const cde = 180 - bec - cdt;
+
+        const cx = 148, cy = 105, R = 80;
+        const ptC = (degA) => ({
+          x: cx + R * Math.cos(SVGGeo.rad(degA)),
+          y: cy + R * Math.sin(SVGGeo.rad(degA))
+        });
+        const A = ptC(-145);
+        const C = ptC(35);
+        const B = ptC(138);
+        const D = ptC(-36);
+        const det = (C.x - A.x) * (D.y - B.y) - (C.y - A.y) * (D.x - B.x);
+        const uParam = ((B.x - A.x) * (D.y - B.y) - (B.y - A.y) * (D.x - B.x)) / det;
+        const E = {
+          x: A.x + uParam * (C.x - A.x),
+          y: A.y + uParam * (C.y - A.y)
+        };
+        const uRad = SVGGeo.unitVec({ x: cx, y: cy }, D);
+        const tangDir = { x: -uRad.y, y: uRad.x };
+        const T = { x: D.x + 82 * tangDir.x, y: D.y + 82 * tangDir.y };
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <circle cx="${cx}" cy="${cy}" r="${R}" fill="#ffffff" stroke="#0f172a" stroke-width="1.6" />
+            <line x1="${A.x.toFixed(1)}" y1="${A.y.toFixed(1)}" x2="${C.x.toFixed(1)}" y2="${C.y.toFixed(1)}" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="${B.x.toFixed(1)}" y1="${B.y.toFixed(1)}" x2="${D.x.toFixed(1)}" y2="${D.y.toFixed(1)}" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="${C.x.toFixed(1)}" y1="${C.y.toFixed(1)}" x2="${D.x.toFixed(1)}" y2="${D.y.toFixed(1)}" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="${D.x.toFixed(1)}" y1="${D.y.toFixed(1)}" x2="${T.x.toFixed(1)}" y2="${T.y.toFixed(1)}" stroke="#1d4ed8" stroke-width="1.6" />
+            ${SVGGeo.drawExactAngleArc(D, E, C, 20)}
+            ${SVGGeo.placeVertexLabel(A, { x: cx, y: cy }, 15, 'A')}
+            ${SVGGeo.placeVertexLabel(B, { x: cx, y: cy }, 15, 'B')}
+            ${SVGGeo.placeVertexLabel(C, { x: cx, y: cy }, 15, 'C')}
+            ${SVGGeo.placeVertexLabel(D, { x: cx, y: cy }, 15, 'D')}
+            <text x="${(E.x - 2).toFixed(1)}" y="${(E.y - 11).toFixed(1)}" class="svg-label">E</text>
+            <text x="${(T.x + 8).toFixed(1)}" y="${(T.y + 8).toFixed(1)}" class="svg-label" fill="#1d4ed8">T</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 38,
+          section: 'B',
+          topic: 'Circle Geometry (Diameter & Tangent)',
+          svg,
+          stem: `In the figure, $AC$ is a diameter of the circle $ABCD$. Denote the point of intersection of $AC$ and $BD$ by $E$. It is given that $TD$ is the tangent to the circle at $D$. If $\\angle BEC = ${bec}^\\circ$ and $\\angle CDT = ${cdt}^\\circ$, then $\\angle CDE =$`,
+          correct: `$${cde}^\\circ$`,
+          distractors: [`$${90 - cdt}^\\circ$`, `$${bec - cdt}^\\circ$`, `$${cdt + 11}^\\circ$`],
+          hint: `By the tangent-chord theorem, $\\angle CAD = \\angle CDT = ${cdt}^\\circ$, and since $AC$ is a diameter, $\\angle ADC = 90^\\circ$.`,
+          explanation: `By the tangent-chord theorem, $\\angle CAD = \\angle CDT = ${cdt}^\\circ$. Since $AC$ is a diameter, $\\angle ADC = 90^\\circ$, so $\\angle ACD = 90^\\circ - ${cdt}^\\circ = ${90 - cdt}^\\circ$. In $\\triangle CDE$, exterior $\\angle BEC = \\angle ACD + \\angle CDE \\implies \\angle CDE = ${bec}^\\circ - ${90 - cdt}^\\circ = ${cde}^\\circ$.`
+        });
+      });
+
+      // Q39: Cubic Tangent Equation: tan^3(theta) = k tan(theta) for 90 < theta < 270
+      addQ(() => {
+        const k = Rand.pick([2, 3, 5]);
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="35" y1="105" x2="325" y2="105" stroke="#0f172a" stroke-width="1.3" />
+            <line x1="70" y1="22" x2="70" y2="180" stroke="#94a3b8" stroke-dasharray="3,2" />
+            <line x1="290" y1="22" x2="290" y2="180" stroke="#94a3b8" stroke-dasharray="3,2" />
+            <path d="M 82 180 C 125 112, 235 98, 278 22" fill="none" stroke="#1d4ed8" stroke-width="2" />
+            <line x1="60" y1="64" x2="300" y2="64" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="60" y1="146" x2="300" y2="146" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2" />
+            <circle cx="180" cy="105" r="4" fill="#16a34a" />
+            <text x="70" y="196" class="svg-label-upright" text-anchor="middle">90°</text>
+            <text x="180" y="196" class="svg-label-upright" text-anchor="middle">180°</text>
+            <text x="290" y="196" class="svg-label-upright" text-anchor="middle">270°</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 39,
+          section: 'B',
+          topic: 'Trigonometric Equations',
+          svg,
+          stem: `For $90^\\circ < \\theta < 270^\\circ$, how many roots does the equation $\\tan^3\\theta = ${k}\\tan\\theta$ have?`,
+          correct: `$3$`,
+          distractors: [`$2$`, `$4$`, `$5$`],
+          hint: `Do NOT divide by $\\tan\\theta$! Factorize as $\\tan\\theta(\\tan^2\\theta - ${k}) = 0$, giving $\\tan\\theta = 0$, $\\tan\\theta = \\sqrt{${k}}$, or $\\tan\\theta = -\\sqrt{${k}}$.`,
+          explanation: `Factorizing gives $\\tan\\theta(\\tan^2\\theta - ${k}) = 0$, so $\\tan\\theta = 0$ (gives $\\theta = 180^\\circ$), $\\tan\\theta = \\sqrt{${k}}$ (1 root in Quadrant III), or $\\tan\\theta = -\\sqrt{${k}}$ (1 root in Quadrant II). In total, there are $3$ roots in $(90^\\circ, 270^\\circ)$.`
+        });
+      });
+
+      // Q40: 3D Trigonometry — Angle Between Two Planes in a Right Prism
+      addQ(() => {
+        const C = { x: 65, y: 36 };
+        const A = { x: 195, y: 60 };
+        const B = { x: 285, y: 26 };
+        const D = { x: 65, y: 162 };
+        const E = { x: 195, y: 188 };
+        const F = { x: 285, y: 152 };
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="${D.x}" y1="${D.y}" x2="${F.x}" y2="${F.y}" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" />
+            <polygon points="${C.x},${C.y} ${A.x},${A.y} ${B.x},${B.y}" fill="#eff6ff" stroke="#0f172a" stroke-width="1.6" />
+            <line x1="${C.x}" y1="${C.y}" x2="${D.x}" y2="${D.y}" stroke="#0f172a" stroke-width="1.6" />
+            <line x1="${A.x}" y1="${A.y}" x2="${E.x}" y2="${E.y}" stroke="#0f172a" stroke-width="1.6" />
+            <line x1="${B.x}" y1="${B.y}" x2="${F.x}" y2="${F.y}" stroke="#0f172a" stroke-width="1.6" />
+            <polyline points="${D.x},${D.y} ${E.x},${E.y} ${F.x},${F.y}" fill="none" stroke="#0f172a" stroke-width="1.6" />
+            <line x1="${C.x}" y1="${C.y}" x2="${E.x}" y2="${E.y}" stroke="#1d4ed8" stroke-width="1.6" />
+            <line x1="${B.x}" y1="${B.y}" x2="${E.x}" y2="${E.y}" stroke="#1d4ed8" stroke-width="1.6" />
+            ${SVGGeo.drawExactRightAngle(A, C, B, 12)}
+            ${SVGGeo.placeVertexLabel(C, E, 15, 'C')}
+            <text x="${A.x + 8}" y="${A.y + 8}" class="svg-label">A</text>
+            ${SVGGeo.placeVertexLabel(B, D, 15, 'B')}
+            ${SVGGeo.placeVertexLabel(D, B, 15, 'D')}
+            <text x="${E.x}" y="${E.y + 16}" class="svg-label" text-anchor="middle">E</text>
+            ${SVGGeo.placeVertexLabel(F, C, 15, 'F')}
+          </svg>
+        `;
+        return buildMC({
+          number: 40,
+          section: 'B',
+          topic: '3D Trigonometry',
+          svg,
+          stem: `The figure shows the right prism $ABCDEF$, where $AB : AC : AE = 1 : 1 : 2$. Let $\\theta$ be the angle between the plane $ABC$ and the plane $BCE$. If $\\angle BAC = 90^\\circ$, find $\\sin\\theta$.`,
+          correct: `$\\dfrac{2\\sqrt{2}}{3}$`,
+          distractors: [`$\\dfrac{1}{3}$`, `$\\dfrac{2}{3}$`, `$\\dfrac{\\sqrt{2}}{4}$`],
+          hint: `Let $M$ be the midpoint of $BC$. Since $\\triangle ABC$ and $\\triangle EBC$ are both isosceles, $AM \\perp BC$ and $EM \\perp BC$, so $\\theta = \\angle AME$.`,
+          explanation: `Let $AB = AC = 1$ and $AE = 2$. Then $BC = \\sqrt{2}$ and the altitude $AM = \\dfrac{\\sqrt{2}}{2}$. Since $EM \\perp BC$, $\\theta = \\angle AME$. In right $\\triangle EAM$, $EM = \\sqrt{2^2 + \\left(\\frac{\\sqrt{2}}{2}\\right)^2} = \\dfrac{3}{\\sqrt{2}}$, so $\\sin\\theta = \\dfrac{AE}{EM} = \\dfrac{2}{3/\\sqrt{2}} = \\dfrac{2\\sqrt{2}}{3}$.`
+        });
+      });
+
+      // Q41: Triangle Centres (Centroid)
+      addQ(() => {
+        const A = { x: 85, y: 174 };
+        const B = { x: 285, y: 174 };
+        const C = { x: 160, y: 38 };
+        const G = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6" />
+            <line x1="${C.x}" y1="${C.y}" x2="${(A.x + B.x) / 2}" y2="${A.y}" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="3,2" />
+            <line x1="${A.x}" y1="${A.y}" x2="${(B.x + C.x) / 2}" y2="${(B.y + C.y) / 2}" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="3,2" />
+            <circle cx="${G.x.toFixed(1)}" cy="${G.y.toFixed(1)}" r="4.5" fill="#dc2626" />
+            <text x="${G.x.toFixed(1)}" y="${(G.y - 11).toFixed(1)}" class="svg-label" fill="#dc2626" text-anchor="middle">G</text>
+            <text x="72" y="185" class="svg-label">O</text>
+            <text x="292" y="185" class="svg-label">A</text>
+            <text x="160" y="24" class="svg-label" text-anchor="middle">B</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 41,
+          section: 'B',
+          topic: 'Four Centres of a Triangle',
+          svg,
+          stem: `Let $O$ be the origin. The coordinates of the points $A$ and $B$ are $(12, 0)$ and $(0, 9)$ respectively. If $G$ is a point inside $\\triangle OAB$ such that $\\text{Area}(\\triangle GAB) = \\text{Area}(\\triangle GBO) = \\text{Area}(\\triangle GAO)$, then $G$ is the`,
+          correct: `centroid`,
+          distractors: [`incentre`, `circumcentre`, `orthocentre`],
+          hint: `Equal areas $\\text{Area}(\\triangle GAB) = \\text{Area}(\\triangle GBO) = \\text{Area}(\\triangle GAO)$ imply that each median divides $\\triangle OAB$ into two triangles of equal area.`,
+          explanation: `A point $G$ inside $\\triangle OAB$ that partitions the triangle into three smaller triangles of equal area ($\\frac{1}{3}$ of $\\triangle OAB$ each) lies on all three medians and is therefore the centroid of $\\triangle OAB$.`
+        });
+      });
+
+      // Q42: Probability with Combinations
+      addQ(() => {
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <rect x="35" y="54" width="100" height="62" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" />
+            <text x="85" y="85" class="svg-label-upright" fill="#1d4ed8" font-weight="bold" text-anchor="middle" dominant-baseline="central">3 Boys</text>
+            <rect x="150" y="54" width="175" height="62" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5" />
+            <text x="237.5" y="85" class="svg-label-upright" font-weight="bold" text-anchor="middle" dominant-baseline="central">7 Girls</text>
+            <text x="180" y="148" class="svg-label-upright" text-anchor="middle">Select 5 students (Total C¹⁰₅ = 252)</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 42,
+          section: 'B',
+          topic: 'Combinatorial Probability',
+          svg,
+          stem: `In a class, there are $3$ boys and $7$ girls. If $5$ students are randomly selected from the class to form a committee, find the probability that at most $2$ boys are selected.`,
+          correct: `$\\dfrac{11}{12}$`,
+          distractors: [`$\\dfrac{5}{6}$`, `$\\dfrac{119}{120}$`, `$\\dfrac{251}{252}$`],
+          hint: `Use the complementary event: "at most 2 boys" is the complement of selecting all $3$ boys (and $2$ girls).`,
+          explanation: `$P(\\text{at most } 2 \\text{ boys}) = 1 - \\dfrac{C^3_3 \\times C^7_2}{C^{10}_5} = 1 - \\dfrac{1 \\times 21}{252} = 1 - \\dfrac{1}{12} = \\dfrac{11}{12}$.`
+        });
+      });
+
+      // Q43: Permutations & Combinations with Restrictions
+      addQ(() => {
+        const slots = [0, 1, 2, 3, 4, 5]
+          .map(
+            (i) => `
+            <text x="${56 + i * 48}" y="86" class="svg-label-upright" fill="#dc2626" font-weight="bold" text-anchor="middle">^</text>
+            ${
+              i < 5
+                ? `<rect x="${65 + i * 48}" y="68" width="32" height="32" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4" />
+                   <text x="${81 + i * 48}" y="84" class="svg-label-upright" fill="#1d4ed8" text-anchor="middle" dominant-baseline="central">F${i + 1}</text>`
+                : ''
+            }
+          `
+          )
+          .join('');
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            ${slots}
+            <text x="180" y="138" class="svg-label-upright" text-anchor="middle">Insert part-time staff into ^ gaps (no two adjacent)</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 43,
+          section: 'B',
+          topic: 'Permutations & Combinations',
+          svg,
+          stem: `There are $5$ full-time employees and $3$ part-time employees in a company. From the company, $7$ employees are selected to form a queue. If no part-time employees are next to each other, how many different queues can be formed?`,
+          correct: `$18\\,000$`,
+          distractors: [`$5\\,040$`, `$14\\,400$`, `$32\\,400$`],
+          hint: `Split into two cases based on how many part-time employees are selected: (5 full-time, 2 part-time) or (4 full-time, 3 part-time), then insert part-time employees into gaps.`,
+          explanation: `Case 1 (5 full-time, 2 part-time): $C^5_5 C^3_2 \\times 5! \\times P^6_2 = 3 \\times 120 \\times 30 = 10\\,800$.<br/>Case 2 (4 full-time, 3 part-time): $C^5_4 C^3_3 \\times 4! \\times P^5_3 = 5 \\times 24 \\times 60 = 7\\,200$.<br/>Total queues $= 10\\,800 + 7\\,200 = 18\\,000$.`
+        });
+      });
+
+      // Q44: Standard Scores & Normal Curve
+      addQ(() => {
+        const mean = Rand.pick([40, 50, 60]);
+        const sd = Rand.pick([8, 9, 10]);
+        const alpha = mean - sd;
+        const s2 = mean + 2 * sd;
+        const beta = mean + 3 * sd;
+        const diff = beta - alpha;
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="25" y1="154" x2="335" y2="154" stroke="#0f172a" stroke-width="1.4" />
+            <path d="M 32 152 C 75 148, 108 42, 142 42 C 176 42, 208 148, 315 152" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" />
+            <line x1="98" y1="104" x2="98" y2="154" stroke="#64748b" stroke-dasharray="3,2" />
+            <line x1="142" y1="42" x2="142" y2="154" stroke="#0f172a" stroke-dasharray="3,2" />
+            <line x1="230" y1="112" x2="230" y2="154" stroke="#64748b" stroke-dasharray="3,2" />
+            <line x1="274" y1="140" x2="274" y2="154" stroke="#64748b" stroke-dasharray="3,2" />
+            <text x="98" y="176" class="svg-label" text-anchor="middle">α</text>
+            <text x="142" y="176" class="svg-label-upright" text-anchor="middle">${mean}</text>
+            <text x="230" y="176" class="svg-label-upright" text-anchor="middle">${s2}</text>
+            <text x="274" y="176" class="svg-label" text-anchor="middle">β</text>
+          </svg>
+        `;
+        return buildMC({
+          number: 44,
+          section: 'B',
+          topic: 'Standard Scores',
+          svg,
+          stem: `The table below shows the scores (in marks) and the corresponding standard scores of four students in a test.<br/>
+          <table class="my-2.5 w-full max-w-md mx-auto text-center border-collapse border border-slate-300 text-sm">
+            <tr class="bg-slate-100"><th class="border border-slate-300 px-3 py-1.5">Score (marks)</th><td class="border border-slate-300 px-3 py-1.5">$\\alpha$</td><td class="border border-slate-300 px-3 py-1.5">$${mean}$</td><td class="border border-slate-300 px-3 py-1.5">$${s2}$</td><td class="border border-slate-300 px-3 py-1.5">$\\beta$</td></tr>
+            <tr><th class="border border-slate-300 px-3 py-1.5 bg-slate-50">Standard score</th><td class="border border-slate-300 px-3 py-1.5">$-1$</td><td class="border border-slate-300 px-3 py-1.5">$0$</td><td class="border border-slate-300 px-3 py-1.5">$2$</td><td class="border border-slate-300 px-3 py-1.5">$3$</td></tr>
+          </table>
+          Find $\\beta - \\alpha$.`,
+          correct: `$${diff}$`,
+          distractors: [`$${3 * sd}$`, `$${beta + alpha}$`, `$${sd}$`],
+          hint: `A standard score of $0$ equals the mean $\\mu$, and each unit change in standard score equals one standard deviation $\\sigma$.`,
+          explanation: `Since standard score $0$ corresponds to $${mean}$, $\\mu = ${mean}$. From $z = 2$: $\\dfrac{${s2} - ${mean}}{\\sigma} = 2 \\implies \\sigma = ${sd}$. Thus $\\beta - \\alpha = (\\mu + 3\\sigma) - (\\mu - \\sigma) = 4\\sigma = 4(${sd}) = ${diff}$.`
+        });
+      });
+
+      // Q45: Effects of Linear Transformation on Variance
+      addQ(() => {
+        const sdOrig = Rand.pick([5, 6, 8, 10]);
+        const div = Rand.pick([2, 5]);
+        const addC = Rand.int(2, 7);
+        const newSd = sdOrig / div;
+        const newVarTex = Number.isInteger(newSd)
+          ? `${newSd * newSd}`
+          : Rand.fracTex(sdOrig * sdOrig, div * div);
+
+        const svg = `
+          <svg viewBox="0 0 360 210" width="340" height="198">
+            <line x1="25" y1="154" x2="335" y2="154" stroke="#0f172a" stroke-width="1.4" />
+            <path d="M 38 152 C 70 150, 92 68, 118 68 C 144 68, 166 150, 198 152" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="4,2" />
+            <text x="118" y="48" class="svg-label-upright" fill="#64748b" text-anchor="middle">S.D. = ${sdOrig}</text>
+            <path d="M 218 152 C 238 150, 250 52, 265 52 C 280 52, 292 150, 312 152" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.9" />
+            <text x="265" y="36" class="svg-label-upright" fill="#1d4ed8" text-anchor="middle">S.D. = ${sdOrig}/${div}</text>
+          </svg>
+        `;
+
+        return buildMC({
+          number: 45,
+          section: 'B',
+          topic: 'Transformation of Variance',
+          svg,
+          stem: `If the standard deviation of the five numbers $p, q, r, s$ and $t$ is $${sdOrig}$, then the variance of the five numbers $\\dfrac{p + ${addC}}{${div}}, \\dfrac{q + ${addC}}{${div}}, \\dfrac{r + ${addC}}{${div}}, \\dfrac{s + ${addC}}{${div}}$ and $\\dfrac{t + ${addC}}{${div}}$ is`,
+          correct: `$${newVarTex}$`,
+          distractors: [
+            `$${Rand.fracTex(sdOrig, div)}$`,
+            `$${sdOrig * sdOrig}$`,
+            `$${sdOrig}$`
+          ],
+          hint: `Adding a constant $+${addC}$ does not change dispersion. Dividing every datum by $${div}$ divides the standard deviation by $${div}$, and Variance $= (\\text{S.D.})^2$.`,
+          explanation: `Adding $${addC}$ does not affect the spread, while dividing by $${div}$ scales the standard deviation to $\\dfrac{${sdOrig}}{${div}}$. Therefore, the new variance is $\\left(\\dfrac{${sdOrig}}{${div}}\\right)^2 = ${newVarTex}$.`
+        });
+      });
+
+      return rawQuestions;
+    }
+
+    /**
+     * ============================================================================
+     * 4. APPLICATION STATE, TIMER, AUTO-HINT, SCORING, KATEX & LOCALSTORAGE
+     * ============================================================================
+     */
+    const QUESTION_TIME_LIMIT = 120; // 2 minutes per question
+    const HINT_THRESHOLD = 60; // Auto-reveal hint when remaining time <= 60s (50%)
+    const POINTS_PER_QUESTION = 10; // 45 * 10 = 450 max score
+    const STORAGE_KEY = 'hkdse_2025_math_p2_high_score';
+
+    let state = {
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {},
+      timeRemaining: {},
+      hintRevealed: {},
+      viewMode: 'single', // 'single' | 'all'
+      timerInterval: null
+    };
+
+    window.renderAllVisibleMath = function () {
+      if (state.viewMode === 'single') {
+        renderMath(document.getElementById('singleModeContainer'));
+      } else {
+        renderMath(document.getElementById('allQuestionsList'));
+      }
+    };
+
+    /**
+     * Resilient KaTeX MathType renderer supporting both $...$ / $$...$$ and \(...\) / \[...\],
+     * with an automatic HTML fallback so raw '$' delimiters never leak into the UI if offline.
+     */
+    function renderMath(el) {
+      if (!el) return;
+      if (typeof window.renderMathInElement === 'function') {
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\[', right: '\\]', display: true },
+              { left: '\\(', right: '\\)', display: false }
+            ],
+            throwOnError: false
+          });
+          return;
+        } catch (err) {
+          // Fall through to offline HTML formatter
+        }
+      }
+
+      // Offline fallback formatter if KaTeX CDN is unreachable
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && (node.nodeValue.includes('$') || node.nodeValue.includes('\\('))) {
+          textNodes.push(node);
+        }
+      }
+      textNodes.forEach((tn) => {
+        const span = document.createElement('span');
+        span.className = 'mathtype-font';
+        span.innerHTML = tn.nodeValue
+          .replace(/\$\$([\s\S]+?)\$\$/g, '<span class="block text-center my-1">$1</span>')
+          .replace(/\$([^$]+?)\$/g, '<i>$1</i>')
+          .replace(/\\dfrac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)')
+          .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)')
+          .replace(/\\sqrt\{([^}]+)\}/g, '&radic;($1)')
+          .replace(/\\times/g, '&times;')
+          .replace(/\\implies/g, '&rArr;')
+          .replace(/\\ge/g, '&ge;')
+          .replace(/\\le/g, '&le;')
+          .replace(/\\ne/g, '&ne;')
+          .replace(/\\circ/g, '&deg;')
+          .replace(/\\alpha/g, '&alpha;')
+          .replace(/\\beta/g, '&beta;')
+          .replace(/\\theta/g, '&theta;')
+          .replace(/\\pi/g, '&pi;')
+          .replace(/\\triangle/g, '&Delta;')
+          .replace(/\\angle/g, '&ang;')
+          .replace(/\\sim/g, '&sim;')
+          .replace(/\\cong/g, '&cong;')
+          .replace(/\\perp/g, '&perp;')
+          .replace(/\\text\{([^}]+)\}/g, '$1');
+        tn.parentNode.replaceChild(span, tn);
+      });
+    }
+
+    function calculateScore() {
+      let score = 0;
+      let answered = 0;
+      state.questions.forEach((q, idx) => {
+        if (state.userAnswers[idx] !== undefined) {
+          answered++;
+          if (state.userAnswers[idx] === q.correctIndex) {
+            score += POINTS_PER_QUESTION;
+          }
+        }
+      });
+      return { score, answered };
+    }
+
+    function loadHighScores() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHighScore(score) {
+      const pct = Math.round((score / 450) * 100);
+      const list = loadHighScores();
+      const entry = {
+        score,
+        pct,
+        date: new Date().toLocaleDateString('en-HK', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        })
+      };
+      list.push(entry);
+      list.sort((a, b) => b.score - a.score);
+      const top5 = list.slice(0, 5);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(top5));
+      } catch (e) {}
+      renderHighScores();
+    }
+
+    function renderHighScores() {
+      const list = loadHighScores();
+      const headerEl = document.getElementById('headerHighScore');
+      const container = document.getElementById('highScoreList');
+
+      if (list.length === 0) {
+        headerEl.textContent = '0 (0%)';
+        container.innerHTML = `<p class="text-slate-400 italic">No recorded sessions yet. Complete questions and click "Record Session" to save your score.</p>`;
+        return;
+      }
+
+      headerEl.textContent = `${list[0].score} (${list[0].pct}%)`;
+      container.innerHTML = list
+        .map(
+          (item, i) => `
+          <div class="flex items-center justify-between py-1.5 px-2.5 rounded-xl ${i === 0 ? 'bg-amber-50 border border-amber-200 font-semibold text-slate-900' : 'bg-slate-50'}">
+            <span>#${i + 1} &bull; ${item.score} / 450 (${item.pct}%)</span>
+            <span class="text-[11px] text-slate-400">${item.date}</span>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function updateHeaderAndNavigator() {
+      const { score, answered } = calculateScore();
+      document.getElementById('headerScore').textContent = score;
+      document.getElementById('answeredCountText').textContent = answered;
+
+      // Update top high score live if current score exceeds best
+      const saved = loadHighScores();
+      const bestScore = saved.length > 0 ? Math.max(saved[0].score, score) : score;
+      const bestPct = Math.round((bestScore / 450) * 100);
+      document.getElementById('headerHighScore').textContent = `${bestScore} (${bestPct}%)`;
+
+      const navA = document.getElementById('navGridA');
+      const navB = document.getElementById('navGridB');
+      navA.innerHTML = '';
+      navB.innerHTML = '';
+
+      state.questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.number;
+        const ans = state.userAnswers[idx];
+        const isCurrent = idx === state.currentIndex;
+
+        let cls = 'h-8 rounded-lg text-xs font-bold transition cursor-pointer border ';
+        if (ans === undefined) {
+          cls += isCurrent
+            ? 'bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-300'
+            : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200';
+        } else if (ans === q.correctIndex) {
+          cls += isCurrent
+            ? 'bg-emerald-600 text-white border-emerald-700 ring-2 ring-emerald-300'
+            : 'bg-emerald-500 text-white border-emerald-600';
+        } else {
+          cls += isCurrent
+            ? 'bg-rose-600 text-white border-rose-700 ring-2 ring-rose-300'
+            : 'bg-rose-500 text-white border-rose-600';
+        }
+
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          renderCurrentQuestion();
+        });
+
+        if (q.section === 'A') navA.appendChild(btn);
+        else navB.appendChild(btn);
+      });
+    }
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const idx = state.currentIndex;
+      const secs = state.timeRemaining[idx] ?? QUESTION_TIME_LIMIT;
+      const timerText = document.getElementById('timerText');
+      const timerBar = document.getElementById('timerBar');
+      const timerBox = document.getElementById('timerBox');
+
+      timerText.textContent = formatTime(secs);
+      const pct = Math.max(0, (secs / QUESTION_TIME_LIMIT) * 100);
+      timerBar.style.width = `${pct}%`;
+
+      if (secs <= 30) {
+        timerBar.className = 'h-full bg-rose-500 transition-all duration-500';
+        timerBox.className = 'flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-700 text-white font-mono text-sm font-bold shadow-sm';
+      } else if (secs <= HINT_THRESHOLD) {
+        timerBar.className = 'h-full bg-amber-500 transition-all duration-500';
+        timerBox.className = 'flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300 font-mono text-sm font-bold shadow-sm';
+      } else {
+        timerBar.className = 'h-full bg-indigo-600 transition-all duration-500';
+        timerBox.className = 'flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-sm font-bold shadow-sm';
+      }
+
+      // Auto-reveal Hint once 50% of time has elapsed (remaining <= 60s)
+      if (secs <= HINT_THRESHOLD && !state.hintRevealed[idx]) {
+        state.hintRevealed[idx] = true;
+        revealHintBox();
+      }
+    }
+
+    function revealHintBox() {
+      const q = state.questions[state.currentIndex];
+      const hintBox = document.getElementById('hintBox');
+      const hintText = document.getElementById('hintText');
+      hintText.innerHTML = q.hint;
+      hintBox.classList.remove('hidden');
+      renderMath(hintBox);
+    }
+
+    function startQuestionTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      const idx = state.currentIndex;
+      if (state.userAnswers[idx] !== undefined) {
+        updateTimerUI();
+        return;
+      }
+
+      state.timerInterval = setInterval(() => {
+        if (state.viewMode !== 'single') return;
+        const cur = state.currentIndex;
+        if (state.userAnswers[cur] !== undefined) {
+          clearInterval(state.timerInterval);
+          return;
+        }
+
+        state.timeRemaining[cur] = Math.max(0, (state.timeRemaining[cur] ?? QUESTION_TIME_LIMIT) - 1);
+        updateTimerUI();
+
+        if (state.timeRemaining[cur] === 0) {
+          clearInterval(state.timerInterval);
+          handleAnswerSubmission(-1); // Time expired
+        }
+      }, 1000);
+    }
+
+    function handleAnswerSubmission(selectedIndex) {
+      const idx = state.currentIndex;
+      if (state.userAnswers[idx] !== undefined) return;
+      state.userAnswers[idx] = selectedIndex;
+      if (state.timerInterval) clearInterval(state.timerInterval);
+
+      const { score, answered } = calculateScore();
+      if (answered === 45) {
+        saveHighScore(score);
+      }
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const idx = state.currentIndex;
+      const q = state.questions[idx];
+      const ans = state.userAnswers[idx];
+      const isLocked = ans !== undefined;
+
+      // Badges & Title
+      const secBadge = document.getElementById('qSectionBadge');
+      secBadge.textContent = `Section ${q.section}`;
+      secBadge.className =
+        q.section === 'A'
+          ? 'px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800'
+          : 'px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-purple-100 text-purple-800';
+
+      document.getElementById('qNumberTitle').textContent = `Question ${q.number} of 45`;
+      document.getElementById('qTopicTag').textContent = q.topic;
+
+      // Diagram
+      const diagBox = document.getElementById('qDiagramContainer');
+      if (q.diagram) {
+        diagBox.innerHTML = q.diagram;
+        diagBox.classList.remove('hidden');
+      } else {
+        diagBox.innerHTML = '';
+        diagBox.classList.add('hidden');
+      }
+
+      // Stem
+      const stemEl = document.getElementById('qStem');
+      stemEl.innerHTML = `<span class="font-bold mr-1.5">${q.number}.</span> ${q.stem}`;
+
+      // Hint Box
+      const hintBox = document.getElementById('hintBox');
+      if (state.hintRevealed[idx]) {
+        revealHintBox();
+      } else {
+        hintBox.classList.add('hidden');
+      }
+
+      // Options
+      const letters = ['A', 'B', 'C', 'D'];
+      const optContainer = document.getElementById('optionsContainer');
+      optContainer.innerHTML = '';
+
+      q.options.forEach((optTex, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isLocked;
+
+        let cardCls =
+          'w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 cursor-pointer ';
+        let badgeCls =
+          'w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 ';
+
+        if (!isLocked) {
+          cardCls += 'bg-white hover:bg-indigo-50/60 border-slate-200 hover:border-indigo-400 text-slate-900';
+          badgeCls += 'bg-slate-100 text-slate-700';
+        } else if (optIdx === q.correctIndex) {
+          cardCls += 'bg-emerald-50 border-emerald-500 text-emerald-950 cursor-default';
+          badgeCls += 'bg-emerald-600 text-white';
+        } else if (optIdx === ans) {
+          cardCls += 'bg-rose-50 border-rose-500 text-rose-950 cursor-default';
+          badgeCls += 'bg-rose-600 text-white';
+        } else {
+          cardCls += 'bg-slate-50 border-slate-200 text-slate-400 opacity-75 cursor-default';
+          badgeCls += 'bg-slate-200 text-slate-500';
+        }
+
+        btn.className = cardCls;
+        btn.innerHTML = `
+          <span class="${badgeCls}">${letters[optIdx]}</span>
+          <span class="text-base font-medium leading-snug">${optTex}</span>
+        `;
+
+        if (!isLocked) {
+          btn.addEventListener('click', () => handleAnswerSubmission(optIdx));
+        }
+
+        optContainer.appendChild(btn);
+      });
+
+      // Explanation & Feedback
+      const expBox = document.getElementById('explanationBox');
+      const fbHeader = document.getElementById('feedbackHeader');
+      const expText = document.getElementById('explanationText');
+
+      if (isLocked) {
+        expBox.classList.remove('hidden');
+        if (ans === q.correctIndex) {
+          expBox.className = 'rounded-2xl border border-emerald-300 bg-emerald-50/80 p-5 space-y-3';
+          fbHeader.innerHTML = `<span class="text-emerald-800">&#10003; Correct! (+10 marks)</span><span class="text-xs font-semibold text-emerald-700">Answer: ${letters[q.correctIndex]}</span>`;
+        } else if (ans === -1) {
+          expBox.className = 'rounded-2xl border border-amber-300 bg-amber-50/80 p-5 space-y-3';
+          fbHeader.innerHTML = `<span class="text-amber-900">&#9200; Time Expired! (0 marks)</span><span class="text-xs font-semibold text-amber-800">Correct Answer: ${letters[q.correctIndex]}</span>`;
+        } else {
+          expBox.className = 'rounded-2xl border border-rose-300 bg-rose-50/80 p-5 space-y-3';
+          fbHeader.innerHTML = `<span class="text-rose-800">&#10007; Incorrect (0 marks)</span><span class="text-xs font-semibold text-rose-700">Correct Answer: ${letters[q.correctIndex]}</span>`;
+        }
+        expText.innerHTML = q.explanation;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Prev / Next button states
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('nextBtn').disabled = idx === state.questions.length - 1;
+
+      updateHeaderAndNavigator();
+      updateTimerUI();
+      startQuestionTimer();
+
+      renderMath(document.getElementById('singleModeContainer'));
+    }
+
+    function renderAllQuestionsView() {
+      const container = document.getElementById('allQuestionsList');
+      const showSolutions = document.getElementById('togglePrintSolutions').checked;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      let html = '';
+      state.questions.forEach((q) => {
+        if (q.number === 1) {
+          html += `<div class="text-base font-bold uppercase tracking-wider text-slate-900 border-b-2 border-slate-800 pb-1 pt-2">Section A (Questions 1 – 30)</div>`;
+        } else if (q.number === 31) {
+          html += `<div class="text-base font-bold uppercase tracking-wider text-slate-900 border-b-2 border-slate-800 pb-1 pt-6">Section B (Questions 31 – 45)</div>`;
+        }
+
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 print-question-card">
+            <div class="grid grid-cols-1 ${q.diagram ? 'md:grid-cols-12' : ''} gap-4 items-center">
+              <div class="${q.diagram ? 'md:col-span-7' : ''}">
+                <div class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed mb-3">
+                  <span class="font-bold mr-1.5">${q.number}.</span> ${q.stem}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                  ${q.options
+                    .map(
+                      (opt, i) => `
+                    <div class="flex items-baseline gap-2 py-1 px-2 rounded-lg ${
+                      showSolutions && i === q.correctIndex ? 'bg-emerald-50 font-bold text-emerald-900 border border-emerald-300' : ''
+                    }">
+                      <span class="font-bold">${letters[i]}.</span>
+                      <span>${opt}</span>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+              ${
+                q.diagram
+                  ? `<div class="md:col-span-5 svg-diagram-box flex justify-center">${q.diagram}</div>`
+                  : ''
+              }
+            </div>
+            ${
+              showSolutions
+                ? `<div class="mt-3 pt-2.5 border-t border-slate-200 text-xs sm:text-sm text-slate-700 bg-slate-50 p-3 rounded-xl">
+                    <span class="font-bold text-emerald-700">Answer: ${letters[q.correctIndex]}</span> &mdash; ${q.explanation}
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      renderMath(container);
+    }
+
+    function resetPaper() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      const fresh = generatePaperQuestions();
+      const timeMap = {};
+      fresh.forEach((_, i) => {
+        timeMap[i] = QUESTION_TIME_LIMIT;
+      });
+      state = {
+        questions: fresh,
+        currentIndex: 0,
+        userAnswers: {},
+        timeRemaining: timeMap,
+        hintRevealed: {},
+        viewMode: state.viewMode,
+        timerInterval: null
+      };
+
+      if (state.viewMode === 'single') {
+        renderCurrentQuestion();
+      } else {
+        renderAllQuestionsView();
+        updateHeaderAndNavigator();
+      }
+    }
+
+    // Event Listeners
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHighScores();
+      resetPaper();
+
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderCurrentQuestion();
+        }
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex++;
+          renderCurrentQuestion();
+        }
+      });
+
+      document.getElementById('manualHintBtn').addEventListener('click', () => {
+        state.hintRevealed[state.currentIndex] = true;
+        revealHintBox();
+      });
+
+      document.getElementById('resetPaperBtn').addEventListener('click', () => {
+        resetPaper();
+      });
+
+      document.getElementById('saveCurrentScoreBtn').addEventListener('click', () => {
+        const { score } = calculateScore();
+        saveHighScore(score);
+      });
+
+      const toggleMode = () => {
+        const singleEl = document.getElementById('singleModeContainer');
+        const allEl = document.getElementById('allModeContainer');
+        const toggleBtn = document.getElementById('toggleModeBtn');
+
+        if (state.viewMode === 'single') {
+          state.viewMode = 'all';
+          singleEl.classList.add('hidden');
+          allEl.classList.remove('hidden');
+          toggleBtn.textContent = 'Interactive Quiz Mode';
+          renderAllQuestionsView();
+        } else {
+          state.viewMode = 'single';
+          allEl.classList.add('hidden');
+          singleEl.classList.remove('hidden');
+          toggleBtn.textContent = 'View All / Print Mode';
+          renderCurrentQuestion();
+        }
+      };
+
+      document.getElementById('toggleModeBtn').addEventListener('click', toggleMode);
+      document.getElementById('backToQuizBtn').addEventListener('click', toggleMode);
+
+      document.getElementById('togglePrintSolutions').addEventListener('change', () => {
+        renderAllQuestionsView();
+      });
+
+      document.getElementById('printPdfBtn').addEventListener('click', () => {
+        const wasSingle = state.viewMode === 'single';
+        if (wasSingle) {
+          toggleMode();
+        }
+        const restoreAfterPrint = () => {
+          window.removeEventListener('afterprint', restoreAfterPrint);
+          if (wasSingle && state.viewMode === 'all') {
+            toggleMode();
+          }
+        };
+        window.addEventListener('afterprint', restoreAfterPrint);
+        setTimeout(() => {
+          window.print();
+        }, 250);
+      });
+    });
+  </script>
+</body>
+</html>
